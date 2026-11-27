@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SEO/AEO Agent System – How It Works</title>
+<style>
+  @page { size: Letter; margin: 0.6in 0.65in; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1f2937; font-size: 10.5pt; line-height: 1.45; }
+  h1 { color: #0F2850; font-size: 20pt; margin: 0 0 2px; }
+  .sub { color: #64748b; margin: 0 0 14px; font-size: 10pt; }
+  h2 { color: #0F2850; font-size: 13pt; border-bottom: 2px solid #1E40AF; padding-bottom: 3px; margin: 18px 0 8px; page-break-after: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 4px 0 8px; page-break-inside: avoid; }
+  th, td { text-align: left; vertical-align: top; padding: 5px 7px; border-bottom: 1px solid #e2e8f0; }
+  th { background: #EFF6FF; color: #0F2850; font-weight: 600; }
+  td:first-child { white-space: nowrap; font-weight: 600; color: #0F2850; }
+  code { background: #f1f5f9; padding: 0 3px; border-radius: 3px; font-size: 9.5pt; }
+  ol, ul { margin: 4px 0 8px; padding-left: 20px; }
+  li { margin-bottom: 3px; }
+  .box { background: #f8fafc; border-left: 4px solid #059669; padding: 8px 12px; margin: 8px 0; page-break-inside: avoid; }
+  .foot { margin-top: 20px; color: #94a3b8; font-size: 8.5pt; border-top: 1px solid #e2e8f0; padding-top: 6px; }
+</style>
+</head>
+<body>
+
+<h1>Autonomous SEO/AEO Agent System</h1>
+<p class="sub">Chad Kish: Allstate Insurance · 114 NW Main St, Easley, SC · How it's built and how it works · November 25, 2026</p>
+
+<div class="box"><strong>Goal:</strong> more calls from homeowners with vehicles in Easley, Powdersville, Pickens, Piedmont, Anderson and Greenville, by improving local search (Google Maps, website) and making the agency easy for AI answer engines (AI Overviews, AI Mode, ChatGPT, Perplexity) to find and cite.</div>
+
+<h2>Two ways to run it</h2>
+<ul>
+  <li><strong>Claude Code version (in use):</strong> specialist agents run inside Claude Code with web search, page reading and file access. No extra API key or Python needed.</li>
+  <li><strong>Python / CrewAI version</strong> (<code>src/main.py</code>): fixed but not installed. Needs its own Anthropic API key and Python 3.13.</li>
+</ul>
+
+<h2>Project folder (seo-aeo-agents/)</h2>
+<table>
+  <tr><th>Path</th><th>What it holds</th></tr>
+  <tr><td>config/business.md</td><td>The single source of truth: verified name, address, phones, hours, towns, lines, Google profile details, competitors, known problems, current numbers. Every agent reads it first.</td></tr>
+  <tr><td>.claude/agents/*.md</td><td>The 11 agents, each with its own job and the same shared ground rules.</td></tr>
+  <tr><td>outputs/&lt;date&gt;/</td><td>Each run's reports and drafts.</td></tr>
+  <tr><td>memory/winning_patterns.md</td><td>Lessons learned, added only when backed by a measured result.</td></tr>
+  <tr><td>TODO.md</td><td>Running to-do list: open, waiting for approval, automatic, done.</td></tr>
+  <tr><td>site/v3/</td><td>Live website files, uploaded to Netlify.</td></tr>
+  <tr><td>site/drafts/</td><td>Page drafts, kept separate so they can't be published by accident.</td></tr>
+</table>
+
+<h2>The 11 agents</h2>
+<table>
+  <tr><th>Agent</th><th>Job</th></tr>
+  <tr><td>Orchestrator</td><td>Runs the cycle in order, rejects vague or unsourced work, writes the summary and top-10 action list.</td></tr>
+  <tr><td>Research</td><td>Competitors, their reviews and websites, the local search landscape.</td></tr>
+  <tr><td>GBP Category</td><td>Google Business Profile categories and completeness.</td></tr>
+  <tr><td>Review</td><td>Review gap, a policy-safe way to ask for reviews, reply templates.</td></tr>
+  <tr><td>Content Strategy</td><td>8-week Google post calendar.</td></tr>
+  <tr><td>Services</td><td>Homepage fixes and service-page copy.</td></tr>
+  <tr><td>AEO / GEO</td><td>Makes the site easy for AI tools to read, trust and cite: crawler access, answer-first text, schema, sources; 20-question tracking set.</td></tr>
+  <tr><td>AI Mode</td><td>Groups of related pages; tracks Google AI Mode separately.</td></tr>
+  <tr><td>Fan-out</td><td>Maps the sub-questions AI tools ask behind a search; finds what the site doesn't answer.</td></tr>
+  <tr><td>Deep Search</td><td>Plans in-depth, sourced coverage for complex questions.</td></tr>
+  <tr><td>Analytics</td><td>Compares results with past cycles, keeps or drops tactics, builds the 30-day plan.</td></tr>
+</table>
+
+<h2>How one cycle works</h2>
+<ol>
+  <li>Read business.md, the to-do list, memory and last cycle's outputs.</li>
+  <li>Research competitors and the local market.</li>
+  <li>Run specialists: Google profile, reviews, posts and service pages in parallel; then AEO → AI Mode and Fan-out → Deep Search.</li>
+  <li>Analytics ranks actions by expected calls versus effort.</li>
+  <li>Everything is saved to outputs/&lt;date&gt;/ and TODO.md is updated.</li>
+</ol>
+
+<h2>Ground rules every agent follows</h2>
+<ul>
+  <li><strong>No made-up facts.</strong> Every number needs a source link and date; anything unchecked is labeled "Not verified".</li>
+  <li><strong>Compliance.</strong> No fake reviews, review screening or incentives; no rate or savings promises; no "we compare carriers" claims (captive Allstate agency); TCPA-safe texting.</li>
+  <li><strong>Human approval.</strong> Agents only draft. Nothing public changes without the owner's OK.</li>
+</ul>
+
+<h2>Automatic weekly run</h2>
+<p>A scheduled task runs <strong>every Monday at about 8 AM</strong> (while the Claude app is open; otherwise on next launch). It is read-only outside the project folder:</p>
+<ul>
+  <li>Rechecks open problems: Nextdoor, the duplicate Google listing, old directory addresses, the live site.</li>
+  <li>Tests 8 buyer questions in search to see if the agency appears.</li>
+  <li>Drafts that week's 2 Google posts and the next page.</li>
+  <li>Updates TODO.md and writes a one-page weekly report.</li>
+</ul>
+
+<h2>Hands-on work this session</h2>
+<ul>
+  <li>Edited the Google Business Profile and uploaded the website to Netlify through Chrome, each time with owner approval.</li>
+  <li>Checked every change on the live site afterwards, and checked agent claims against original sources (e.g., SC Code § 56-2-90 golf carts, § 56-1-10 e-bikes).</li>
+  <li>Caught agent mistakes before they shipped: an unreadable button, wrong Thursday hours, a review reply claiming something that hadn't happened.</li>
+</ul>
+
+<h2>Results so far</h2>
+<table>
+  <tr><th>Area</th><th>Before → After</th></tr>
+  <tr><td>Website</td><td>One 1.4 MB page with risky claims → 4 lean service pages (Home &amp; Auto Bundle, Boat, Golf Cart, E-Bike), privacy policy, correct schema, sitemap, robots.txt.</td></tr>
+  <tr><td>Google profile</td><td>2-sentence description with a savings claim → full description; 4 bare services → 12 with descriptions; added "Insurance agency" category, website and quote booking link.</td></tr>
+  <tr><td>Found and queued</td><td>Duplicate listing for the closed Hwy 153 office; Nextdoor page showing another agent's phone; unreplied 1–2★ reviews; old address on 8+ directories. All tracked in TODO.md.</td></tr>
+</table>
+
+<p class="foot">Generated November 25, 2026 · seo-aeo-agents project · Details in outputs/2026-11-25/ and TODO.md</p>
+</body>
+</html>

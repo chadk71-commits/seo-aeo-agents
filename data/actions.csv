@@ -1,0 +1,38 @@
+rank,track,action,owner,effort,status
+1,Agency,"Email Allstate: close duplicate Hwy 153 listing, who controls the Google profile, pre-approval rules, privacy policy and discount wording",Chad,15 min,open
+2,Agency,Approve Google post #1 (Pickens parade) by Dec 2,Chad,5 min,open
+3,Agency,Restart compliant review requests after binding and renewal,Chad + staff,1 hr setup,open
+4,Agency,Recheck Nextdoor shows your correct phone and email,Chad,5 min,in progress
+5,Agency,Send a test quote through chadkishagency.com,Chad,5 min,open
+6,Agency,"Ask new callers ""How did you hear about us?""",Chad + staff,ongoing,open
+7,LocalCite,Read Appearify pilot terms; continue or get written clearance (blocker),Chad,30 min,open
+8,LocalCite,Check Allstate agreement on outside business; request written approval (blocker),Chad,1 call,open
+9,Agency,"Fix old Hwy 153 address on Yelp, BBB, Yellow Pages, Superpages, D&B, Yahoo Local",Chad,2-3 hrs,open
+10,Agency,Merge or remove the duplicate Facebook page,Chad,15 min,open
+11,Agency,"Add 3-5 real photos to the Google profile (team, front desk, storefront)",Chad,30 min,open
+12,Agency,About Chad Kish / Team page (needs a photo and short bio),Claude + Chad,2 hrs,open
+13,Agency,Claims help page,Claude,1 hr,open
+14,Agency,Auto and Home insurance pages,Claude,3 hrs,open
+15,Agency,"Monthly: add phone-log calls (859-3985, 671-1117) and new policies by line",Chad,20 min/month,open
+16,Agency,Decide whether to post replies to old 1-2 star reviews,Chad,20 min,open
+17,Agency,"Earn local mentions: chambers, Bing Places, Apple Business Connect",Chad,1 hr/week,open
+18,Agency,Recheck Google Maps shows chadkishagency.com as the website,Claude (weekly run),automatic,open
+19,LocalCite,Set the 90-day go/no-go test using this dashboard,Chad,30 min,open
+20,LocalCite,Choose the name (LocalCite recommended) after a trademark check,Chad,1 hr,open
+21,LocalCite,"Decide MVP scope, AI Overview approach, tech stack and AI engines",Chad + Claude,2 hrs,open
+22,LocalCite,Decide on Google Business Profile API access (now or later; whose name),Chad,30 min,open
+23,LocalCite,Set cost ceiling per client and the pricing to test,Chad,1 hr,open
+24,LocalCite,Pick 3-5 friendly pilot agencies (free or at cost),Chad,1 hr,open
+25,LocalCite,Set time and budget until the go/no-go date,Chad,30 min,open
+26,Agency,Add real local boat details (marinas and ramps) to the boat page,Chad,15 min,open
+27,Agency,Recheck SC boat-insurance bills before boating season,Claude,15 min,open
+28,Agency,Optional: simple website analytics,Chad + Claude,15 min,open
+29,Agency,Optional: local golf cart ordinances for the golf cart page,Claude,30 min,open
+30,Agency,"Google profile: holiday hours, phones, categories, 12 services, description",Chad + Claude,30 min,done
+31,Agency,Remove risky homepage claims,Claude,1-2 hrs,done
+32,Agency,Move images out of the homepage code (1.4 MB to 72 KB),Claude,30 min,done
+33,Agency,"Publish Home & Auto Bundle, Boat, Golf Cart and E-Bike pages",Claude,4 hrs,done
+34,Agency,"Homepage redesign: new headline, FAQ, Coverage menu, mobile call bar, faster load",Claude,2 hrs,done
+35,Agency,Set up Google Search Console and submit the sitemap,Claude,15 min,done
+36,Agency,Build the results dashboard with the Jun-Nov baseline,Claude,1 hr,done
+37,LocalCite,"Write the LocalCite plan: name options, PRD, architecture, risks",Claude,1 hr,done

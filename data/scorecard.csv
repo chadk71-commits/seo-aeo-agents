@@ -1,0 +1,9 @@
+key,measure,value,unit,as_of,where_it_comes_from,status
+google_reviews,Google reviews,177,reviews,2026-11-25,Google Business Profile,baseline
+google_rating,Google rating,4.5,stars,2026-11-25,Google Business Profile,baseline
+days_since_review,Days since newest Google review,63,days,2026-11-25,Google Business Profile (newest review about 9 weeks old),watch
+ai_cited,AI-answer checks that showed your site,0,of 8,2026-11-25,Weekly search check of 8 buyer questions,baseline
+ai_wrong_address,AI-answer checks showing a wrong address,2,of 8,2026-11-25,Weekly search check of 8 buyer questions,problem
+quote_forms_90d,Website quote requests (last 90 days),1,requests,2026-11-25,Netlify Forms (one was a test on Nov 24),watch
+site_pages,Pages live on chadkishagency.com,6,pages,2026-11-25,sitemap.xml submitted to Search Console,baseline
+duplicate_listing,Duplicate Google listing (closed Hwy 153 office),1,listings,2026-11-25,Google Search,problem

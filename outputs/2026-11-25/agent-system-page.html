@@ -1,0 +1,136 @@
+<title>Kish Agency SEO/AEO Agent System</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: one readable column, a 3-step cycle strip, and reference tables for agents and files */
+:root {
+  --bg: #F6F8FB; --panel: #FFFFFF; --fg: #16233A; --muted: #5A6B84; --line: #DCE3EE;
+  --accent: #1D4ED8; --accent-soft: #E6EDFC; --ok: #0F7B4F; --ok-soft: #E3F4EC;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0E1522; --panel: #152033; --fg: #E6ECF5; --muted: #9AA8BE; --line: #26344B;
+  --accent: #7EA6FF; --accent-soft: #1C2B48; --ok: #5FD3A0; --ok-soft: #14322A; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0E1522; --panel: #152033; --fg: #E6ECF5; --muted: #9AA8BE; --line: #26344B;
+  --accent: #7EA6FF; --accent-soft: #1C2B48; --ok: #5FD3A0; --ok-soft: #14322A; color-scheme: dark; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 56px; }
+.wrap { max-width: 860px; margin: 0 auto; display: grid; gap: 36px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(28px, 5vw, 40px); }
+h2 { font-size: 21px; }
+h3 { font-size: 16px; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.sub { color: var(--muted); }
+header { display: grid; gap: 10px; }
+section { display: grid; gap: 14px; }
+.goal { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+.goal b { color: var(--accent); }
+.cycle { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.step { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.step .n { font-family: var(--display); font-weight: 700; color: var(--accent); font-size: 13px; }
+.step p { font-size: 14px; color: var(--muted); }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); background: var(--accent-soft); }
+td:first-child { font-weight: 600; white-space: nowrap; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: 13px; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.rule { border-left: 3px solid var(--ok); background: var(--ok-soft); border-radius: 0 8px 8px 0; padding: 12px 14px; display: grid; gap: 4px; min-width: 0; }
+.rule p { font-size: 14px; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.foot { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">How it's built · Nov 25, 2026</span>
+    <h1>Kish Agency SEO/AEO Agent System</h1>
+    <p class="sub">Chad Kish: Allstate Insurance · 114 NW Main St, Easley, SC. A team of AI agents that finds what's holding back local search and AI answers, drafts the fixes, and tracks the results.</p>
+  </header>
+
+  <div class="goal"><b>Goal:</b> more calls from homeowners with vehicles in Easley, Powdersville, Pickens, Piedmont, Anderson and Greenville. The system improves local search (Google Maps and the website) and makes the agency easy for AI answer tools (Google AI Overviews and AI Mode, ChatGPT, Perplexity) to find and cite.</div>
+
+  <section>
+    <h2>How one cycle works</h2>
+    <div class="cycle">
+      <div class="step"><span class="n">1 · Read</span><h3>Start from facts</h3><p>Every agent reads the verified business profile, the to-do list, past lessons and last cycle's reports.</p></div>
+      <div class="step"><span class="n">2 · Research</span><h3>Check the market</h3><p>Competitors, reviews, Google profile, how AI tools answer local insurance questions.</p></div>
+      <div class="step"><span class="n">3 · Draft</span><h3>Specialists work</h3><p>Profile fixes, review plan, Google posts, service pages, AI-readiness, follow-up questions.</p></div>
+      <div class="step"><span class="n">4 · Rank</span><h3>Pick what pays</h3><p>Analytics ranks actions by expected calls versus effort and updates the plan and dashboard.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The 11 agents</h2>
+    <div class="tablewrap"><table>
+      <tr><th>Agent</th><th>Job</th></tr>
+      <tr><td>Orchestrator</td><td>Runs the cycle in order, rejects vague or unsourced work, writes the summary and top-10 actions.</td></tr>
+      <tr><td>Research</td><td>Competitors, their reviews and websites, the local search landscape.</td></tr>
+      <tr><td>GBP Category</td><td>Google Business Profile categories and completeness.</td></tr>
+      <tr><td>Review</td><td>Review gap, a policy-safe way to ask for reviews, reply templates.</td></tr>
+      <tr><td>Content Strategy</td><td>8-week Google post calendar.</td></tr>
+      <tr><td>Services</td><td>Homepage fixes and service-page copy.</td></tr>
+      <tr><td>AEO / GEO</td><td>Makes the site easy for AI tools to read, trust and cite: crawler access, answer-first text, schema, sources.</td></tr>
+      <tr><td>AI Mode</td><td>Groups of related pages; tracks Google AI Mode separately.</td></tr>
+      <tr><td>Fan-out</td><td>Maps the sub-questions AI tools ask behind a search and finds what the site doesn't answer.</td></tr>
+      <tr><td>Deep Search</td><td>Plans in-depth, sourced coverage for complex questions.</td></tr>
+      <tr><td>Analytics</td><td>Compares results with past cycles, keeps or drops tactics, builds the 30-day plan.</td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Ground rules every agent follows</h2>
+    <div class="rules">
+      <div class="rule"><h3>No made-up facts</h3><p>Every number needs a source and date. Anything unchecked is labeled "Not verified".</p></div>
+      <div class="rule"><h3>Insurance compliance</h3><p>No fake reviews or review screening, no rate or savings promises, no multi-carrier claims, TCPA-safe outreach.</p></div>
+      <div class="rule"><h3>Owner approval</h3><p>Agents draft. Nothing public changes without the owner's OK, every time.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Automatic weekly run</h2>
+    <p>A scheduled task runs every Monday at about 8 AM while the Claude app is open, or at the next launch. It only reads outside the project folder and never publishes anything. Each run:</p>
+    <ul>
+      <li>Rechecks open problems: the duplicate Google listing, Nextdoor, old directory addresses, the live site.</li>
+      <li>Asks 8 buyer questions in search and AI tools to see whether the agency shows up and with the right address.</li>
+      <li>Drafts that week's 2 Google posts and the next page.</li>
+      <li>Picks up actions marked Done on the dashboard, updates the to-do list and dashboard data, and writes a one-page report.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Where everything lives</h2>
+    <div class="tablewrap"><table>
+      <tr><th>Path</th><th>What it holds</th></tr>
+      <tr><td><code>config/business.md</code></td><td>Single source of truth: name, address, phones, hours, towns, lines, Google profile details, known problems.</td></tr>
+      <tr><td><code>.claude/agents/</code></td><td>The 11 agents, each with its job and the shared ground rules.</td></tr>
+      <tr><td><code>data/</code></td><td>Monthly Google profile numbers, the scorecard and the action plan that feed the dashboard.</td></tr>
+      <tr><td><code>outputs/&lt;date&gt;/</code></td><td>Each run's reports and drafts.</td></tr>
+      <tr><td><code>TODO.md</code></td><td>Running to-do list for the agency and the LocalCite product idea.</td></tr>
+      <tr><td><code>site/v4/</code></td><td>Live website files, uploaded to Netlify. Drafts stay in <code>site/drafts/</code>.</td></tr>
+      <tr><td><code>saas/docs/</code></td><td>LocalCite plan: positioning, product spec, architecture, risks and the pilot log.</td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Results so far</h2>
+    <div class="tablewrap"><table>
+      <tr><th>Area</th><th>Before → after</th></tr>
+      <tr><td>Website</td><td>One 1.4 MB page with risky claims → redesigned homepage with FAQ and mobile call bar, 4 service pages (Home &amp; Auto Bundle, Boat, Golf Cart, E-Bike), privacy policy, correct schema, sitemap.</td></tr>
+      <tr><td>Google profile</td><td>2-sentence description with a savings claim → full description, 12 described services, "Insurance agency" category, website and booking link.</td></tr>
+      <tr><td>Measurement</td><td>Nothing tracked → Search Console verified, June–November baseline (1,004 profile calls), live dashboard with action plan.</td></tr>
+      <tr><td>Found and queued</td><td>Duplicate listing for the closed Hwy 153 office, old address on 8+ directories, Nextdoor contact details, paused review requests.</td></tr>
+    </table></div>
+  </section>
+
+  <p class="foot">Built in Claude Code for Chad Kish: Allstate Insurance · Results tracked on the Agency Growth Dashboard · Last updated November 25, 2026</p>
+</div>

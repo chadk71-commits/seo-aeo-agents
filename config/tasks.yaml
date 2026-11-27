@@ -1,0 +1,64 @@
+research_task:
+  description: >
+    Research competitors for {business_name} in {location}.
+    Collect: primary/secondary GBP categories, recent review velocity (30/60/90 days),
+    mentioned services and neighborhoods, posting frequency, and key ranking keywords.
+    Use the provided competitor GBP URLs if available.
+  expected_output: Structured competitor intelligence brief in markdown.
+  agent: research_agent
+
+gbp_category_task:
+  description: >
+    Using the research, audit GBP categories for {business_name}.
+    Map competitor categories against likely Map Pack performance for {primary_keywords}.
+    Recommend missing primary or secondary categories that unlock high-intent visibility.
+  expected_output: Category audit with prioritized recommendations.
+  agent: gbp_category_agent
+  context: [research_task]
+
+review_task:
+  description: >
+    Analyze competitor review velocity and themes.
+    Calculate how many reviews per month are needed to close the gap.
+    Generate keyword-rich response templates (with variations) for 5-star, 4-star, and negative reviews.
+  expected_output: Review gap analysis + ready-to-use response templates.
+  agent: review_agent
+  context: [research_task]
+
+content_task:
+  description: >
+    Benchmark competitor GBP posting frequency and types.
+    Build an 8-week calendar of neighborhood-specific, keyword-rich posts for {business_name}
+    targeting {service_areas}.
+  expected_output: 8-week GBP post calendar with sample post copy.
+  agent: content_strategy_agent
+  context: [research_task]
+
+services_task:
+  description: >
+    Audit and rewrite service descriptions for {business_name}.
+    Include relevant keywords, benefits, and location mentions.
+    Cross-check against typical website service page best practices.
+  expected_output: Optimized service descriptions ready for GBP and website.
+  agent: services_agent
+  context: [research_task]
+
+aeo_task:
+  description: >
+    Review the business for AEO/GEO citation readiness.
+    Apply these strategies in order: crawler access, answer-first 40-60 word openings,
+    evidence (stats with named sources, expert quotes, inline citations),
+    entity clarity and schema, extractable formats, freshness signals,
+    third-party mention opportunities, and a fixed prompt set for measurement.
+    Provide prioritized recommendations with examples.
+  expected_output: Prioritized AEO/GEO citation recommendations with examples.
+  agent: aeo_agent
+  context: [services_task, content_task]
+
+analytics_task:
+  description: >
+    Summarize the cycle outputs and recommend priority actions for the next 30 days.
+    Identify which recommendations are highest leverage for local visibility and AI citation.
+  expected_output: Prioritized action plan and success metrics.
+  agent: analytics_agent
+  context: [gbp_category_task, review_task, content_task, services_task, aeo_task]
