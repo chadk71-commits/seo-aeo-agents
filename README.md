@@ -2,8 +2,8 @@
 AI agents that find what's holding back the agency in local search and AI answers, draft the fixes, and track the results, to get more inbound calls for Chad Kish: Allstate Insurance in Easley, SC.
 
 **Status:** Live (weekly runs since Nov 2026)
-**Live URL:** https://chadkishagency.com/ (website built from `site/v4/`)
-**Netlify site:** elegant-cat-c63545 (https://app.netlify.com/projects/elegant-cat-c63545; linked to this repo: every push to `main` that changes `site/v4/` publishes it)    **Supabase project:** none
+**Live URL:** https://chadkishagency.com/ (website files live in the separate `chadkishagency-website` repo)
+**Netlify site:** elegant-cat-c63545 (https://app.netlify.com/projects/elegant-cat-c63545; deploys from the `chadkishagency-website` repo, not this one)    **Supabase project:** none
 **Stripe:** none     **Domain:** chadkishagency.com
 **Dashboard:** Agency Growth Dashboard (private Claude artifact) https://claude.ai/artifact/FUDvstBvmPF1GsnrPrMi7d
 
@@ -34,7 +34,7 @@ python src/main.py
 Add a `SERPER_API_KEY` to `.env` so agents can search Google. Results go to `outputs/<date>/seo_aeo_cycle.md`.
 
 ### Website
-`site/v4/` is plain HTML and CSS with no build step. Open `site/v4/index.html` in a browser to preview. Netlify is linked to this repo (base and publish directory `site/v4`, branch `main`, no build command), so any push to `main` that changes `site/v4/` goes live automatically. Pushes that touch only other folders do not redeploy the site. Keep website drafts on a separate branch, or outside `site/v4/`, until the owner approves them; merge to `main` only to publish.
+The live website is in its own repo, `chadk71-commits/chadkishagency-website` (plain HTML and CSS at the repo root, no build step). Netlify publishes it automatically on every push to that repo's `main`. Nothing in this repo deploys the site. Agents write page drafts to `site/drafts/` here; once the owner approves a draft, it is copied into the website repo, which publishes it. `site/v4/` here is an old copy from Nov 26, 2026 and is not live.
 
 ## Folder layout
 | Path | What it holds |
@@ -45,7 +45,7 @@ Add a `SERPER_API_KEY` to `.env` so agents can search Google. Results go to `out
 | `outputs/<date>/` | Each run's reports and drafts |
 | `memory/winning_patterns.md` | Lessons backed by measured results |
 | `TODO.md` | Running to-do list (mirrored in the dashboard's action plan) |
-| `site/v4/` | Live website files. `site/original-2026-03-25/` is the pre-rebuild backup |
+| `site/v4/` | Old copy of the website (Nov 26, 2026), not live. Live files are in the `chadkishagency-website` repo. `site/original-2026-03-25/` is the pre-rebuild backup |
 | `saas/docs/` | LocalCite product plan: positioning, PRD, architecture, risks, pilot log |
 | `src/main.py` | Optional CrewAI version |
 
