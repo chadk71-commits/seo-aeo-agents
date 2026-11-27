@@ -8,7 +8,7 @@ Core outcome: more homeowners with vehicles finding the agency through Google Se
 ## Stack
 - Claude Code subagents in `.claude/agents/` (primary; uses Claude Code's web search and page reading)
 - Weekly Claude scheduled task, Mondays ~8 AM (prompt in `~/.claude/scheduled-tasks/seo-aeo-weekly-cycle/SKILL.md`, outside this repo)
-- Website: static HTML/CSS in `site/v4/`, no build step, hosted on Netlify (manual Netlify Drop deploys, not linked to git)
+- Website: static HTML/CSS, no build step, in its own repo `chadk71-commits/chadkishagency-website` (files at the repo root). Netlify (elegant-cat-c63545) publishes it automatically on every push to that repo's `main`. `site/v4/` in this repo is an old copy (Nov 26, 2026) and is NOT live.
 - Dashboard: private Claude artifact fed by the CSVs in `data/`
 - Optional: CrewAI + Anthropic SDK in `src/main.py` (Claude Sonnet 5.5 by default; not installed)
 - No Supabase, Stripe or Resend
@@ -18,13 +18,13 @@ Core outcome: more homeowners with vehicles finding the agency through Google Se
 - Every number needs a source URL and date; anything unverifiable is labeled **Not verified**.
 - Human review gate: nothing public changes (website deploy, Google Business Profile, posts, review replies) without the owner's explicit OK each time.
 - Insurance compliance: no fake reviews, review gating or incentives; no rate or savings promises; no multi-carrier claims (captive Allstate agency); TCPA-safe outreach only. Never recommend spammy or black-hat tactics.
-- Never remove the `google-site-verification` meta tag from `site/v4/index.html`.
+- Never remove the `google-site-verification` meta tag from the live site's `index.html` (chadkishagency-website repo), or from any draft of it.
 - Keep 864-222-3769 as the Google profile's primary number; don't add 864-671-1117 to it.
 - Customer data on the dashboard is counts only, never personal information.
 - Secrets live in env vars (`.env`, never committed), never in code or git.
 - Prefer specific, data-backed recommendations; prioritize high-intent local calls (home + auto bundle).
 - Log every cycle to `outputs/<date>/`, update `TODO.md` and `data/actions.csv`, and add measured wins to `memory/winning_patterns.md`.
-- Page drafts go in `site/drafts/`, never straight into `site/v4/`.
+- Page drafts go in `site/drafts/` in this repo, never straight into the chadkishagency-website repo. Once the owner approves a draft, it is copied into that repo.
 - Small commits with clear messages.
 
 ## Execution order (orchestrator enforces)
@@ -43,7 +43,7 @@ Core outcome: more homeowners with vehicles finding the agency through Google Se
 - Run a cycle: in Claude Code, "Use the orchestrator agent to run a full SEO/AEO cycle." Outputs go to `outputs/<date>/`; review `seo_aeo_cycle.md`.
 - Python version: `pip install -r requirements.txt`, copy `.env.example` to `.env`, `python src/main.py`
 - Test: none yet (TODO)
-- Deploy website: drag `site/v4/` onto Netlify's Deploys page, only after owner approval. Pushing to GitHub does NOT deploy.
+- Deploy website: only after owner approval, commit the approved files to the `chadkishagency-website` repo's `main` branch; Netlify publishes automatically. Pushing this repo does NOT deploy the site.
 
 ## Current status
 - Done: 11 agents and first full cycle (Nov 25, 2026); website rebuilt (`site/v4/`: redesigned homepage, 4 service pages, privacy policy, schema, sitemap); Google profile optimized; Search Console verified; Jun–Nov baseline and Agency Growth Dashboard; weekly scheduled run; LocalCite plan in `saas/docs/`.
