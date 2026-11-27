@@ -26,7 +26,7 @@ Chad Kish and staff at Chad Kish: Allstate Insurance in Easley, SC. Today the ag
 
 ## Not in v1
 - Backlink and referring-domain tracking (Search Console Links report, Ahrefs)
-- Website deploys from GitHub to Netlify
+- Website deploys to Netlify from its own GitHub repo (chadkishagency-website), not this one
 - Running the Python/CrewAI version
 - Automated tests
 - LocalCite as a product for other agencies (blocked on Appearify pilot terms and Allstate's outside-business approval)
