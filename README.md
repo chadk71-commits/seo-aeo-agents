@@ -3,7 +3,7 @@ AI agents that find what's holding back the agency in local search and AI answer
 
 **Status:** Live (weekly runs since Nov 2026)
 **Live URL:** https://chadkishagency.com/ (website built from `site/v4/`)
-**Netlify site:** elegant-cat-c63545 (https://app.netlify.com/projects/elegant-cat-c63545; deployed by hand with Netlify Drop, not linked to this repo)    **Supabase project:** none
+**Netlify site:** elegant-cat-c63545 (https://app.netlify.com/projects/elegant-cat-c63545; linked to this repo: every push to `main` that changes `site/v4/` publishes it)    **Supabase project:** none
 **Stripe:** none     **Domain:** chadkishagency.com
 **Dashboard:** Agency Growth Dashboard (private Claude artifact) https://claude.ai/artifact/FUDvstBvmPF1GsnrPrMi7d
 
@@ -34,7 +34,7 @@ python src/main.py
 Add a `SERPER_API_KEY` to `.env` so agents can search Google. Results go to `outputs/<date>/seo_aeo_cycle.md`.
 
 ### Website
-`site/v4/` is plain HTML and CSS with no build step. Open `site/v4/index.html` in a browser to preview. To deploy, drag the `site/v4` folder onto the site's Deploys page in Netlify, after the owner approves the change.
+`site/v4/` is plain HTML and CSS with no build step. Open `site/v4/index.html` in a browser to preview. Netlify is linked to this repo (base and publish directory `site/v4`, branch `main`, no build command), so any push to `main` that changes `site/v4/` goes live automatically. Pushes that touch only other folders do not redeploy the site. Keep website drafts on a separate branch, or outside `site/v4/`, until the owner approves them; merge to `main` only to publish.
 
 ## Folder layout
 | Path | What it holds |
