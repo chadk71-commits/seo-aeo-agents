@@ -66,5 +66,5 @@ Second tier: Allstate agents Stephen Rice and Ray Williams (Easley), SC Farm Bur
 
 ## Google Search Console (set up 2026-11-25)
 - Property: https://chadkishagency.com/ (URL prefix), owner account = the agency Google login.
-- Verified by meta tag in site/v4/index.html <head>: google-site-verification 36UetwEwdlHrMx4r9pdbLrkOMpMeU59xmctCYovjZ_U. DO NOT REMOVE this tag in future edits or verification is lost.
+- Verified by meta tag in the live index.html (chadkishagency-website repo) <head>: google-site-verification 36UetwEwdlHrMx4r9pdbLrkOMpMeU59xmctCYovjZ_U. DO NOT REMOVE this tag in future edits or verification is lost.
 - sitemap.xml submitted (6 pages discovered). First search data usually appears within a few days.
