@@ -41,7 +41,7 @@ Open items for both tracks are in **TODO.md**.
 | `config/business.md` | Verified agency facts (read first) |
 | `.claude/agents/` | The 11 agents |
 | `outputs/2026-11-25/` | Cycle 1 reports: research, Google profile audit and optimization, reviews, post calendar, service pages, AEO, AI Mode, fan-out, Deep Search, 30-day plan, design plan, Allstate email draft, system summary |
-| `site/v4/` | Live website source (keep the Google verification tag) |
+| `site/v4/` | Old copy of the website (Nov 26, 2026), not live. Live source is the `chadkishagency-website` repo (keep the Google verification tag) |
 | `site/drafts/` | Page drafts waiting for approval |
 | `data/` | Dashboard data |
 | `src/` | Optional Python/CrewAI version (not installed) |
