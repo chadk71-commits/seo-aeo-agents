@@ -3,7 +3,7 @@ AI agents that find what's holding back the agency in local search and AI answer
 
 **Status:** Live (weekly runs since Nov 2026)
 **Live URL:** https://chadkishagency.com/ (website built from `site/v4/`)
-**Netlify site:** TODO: site name (deployed by hand with Netlify Drop, not linked to this repo)    **Supabase project:** none
+**Netlify site:** elegant-cat-c63545 (https://app.netlify.com/projects/elegant-cat-c63545; deployed by hand with Netlify Drop, not linked to this repo)    **Supabase project:** none
 **Stripe:** none     **Domain:** chadkishagency.com
 **Dashboard:** Agency Growth Dashboard (private Claude artifact) https://claude.ai/artifact/FUDvstBvmPF1GsnrPrMi7d
 
