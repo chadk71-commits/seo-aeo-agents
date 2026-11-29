@@ -1,0 +1,3 @@
+run_id,date,panel_version,engine,method,answers,errors,mentioned_pct,mentioned_range95,own_site_cited_pct,own_site_cited_range95,wrong_address_pct,wrong_address_range95
+20261129T2141Z,2026-11-29,2026-11-29-v1,openai,api,0,54,,,,,,
+20261129T2141Z,2026-11-29,2026-11-29-v1,claude,api,0,54,,,,,,
