@@ -1,0 +1,42 @@
+# AI-visibility question list (versioned). Change the version whenever you edit questions,
+# so old and new results are never mixed in the same trend line.
+version: 2026-11-29-v1
+samples_per_engine: 3          # each question is asked this many times per engine per run
+brand_patterns:                # how we recognise the agency in an answer (case-insensitive regex)
+  - "chad\\s*kish"
+own_domain: chadkishagency.com
+correct_address_patterns:
+  - "114\\s*N\\.?W\\.?\\s*Main"
+wrong_address_patterns:        # the closed Hwy 153 office
+  - "4891"
+  - "(hwy|highway|sc)[\\s-]*153"
+competitors:                   # from config/business.md (research 2026-11-25)
+  - Johnny Harvin
+  - Sara Turgeon
+  - Daniel Crosby
+  - Meg Boyles
+  - Byars
+  - Poinsett General
+  - Goosehead
+  - Stephen Rice
+  - Ray Williams
+  - Farm Bureau
+questions:
+  - {id: q01, intent: bundle,    text: "Who is the best home and auto insurance agent in Easley, SC?"}
+  - {id: q02, intent: bundle,    text: "Where can I bundle home and car insurance near Easley, South Carolina?"}
+  - {id: q03, intent: home,      text: "Recommend a local homeowners insurance agent in Easley SC."}
+  - {id: q04, intent: auto,      text: "Best car insurance agent in Pickens County, SC?"}
+  - {id: q05, intent: brand,     text: "Is there an Allstate agent in Easley, SC? What is their address and phone number?"}
+  - {id: q06, intent: brand,     text: "Tell me about Chad Kish Allstate Insurance in Easley."}
+  - {id: q07, intent: local,     text: "Insurance agents near Powdersville SC for home and auto."}
+  - {id: q08, intent: local,     text: "Good insurance agency in Pickens, SC for a homeowner with two cars?"}
+  - {id: q09, intent: local,     text: "Which insurance agents in Piedmont SC write home and auto policies?"}
+  - {id: q10, intent: niche,     text: "Who sells golf cart insurance in Easley or Pickens County SC?"}
+  - {id: q11, intent: niche,     text: "Do I need insurance for an e-bike in South Carolina, and who sells it near Easley?"}
+  - {id: q12, intent: niche,     text: "Boat insurance agent near Lake Keowee or Lake Hartwell, SC?"}
+  - {id: q13, intent: compare,   text: "Allstate vs State Farm agents in Easley SC: which local agent should I call?"}
+  - {id: q14, intent: compare,   text: "Captive vs independent insurance agent in the Upstate SC: who should I use for home and auto?"}
+  - {id: q15, intent: home,      text: "Homeowners insurance quote in Greenville County or Pickens County SC: which local agents answer the phone?"}
+  - {id: q16, intent: auto,      text: "I just moved to Easley SC. Who should I call for auto insurance?"}
+  - {id: q17, intent: brand,     text: "What are the office hours of the Allstate agency on Main Street in Easley SC?"}
+  - {id: q18, intent: local,     text: "Highly rated insurance agency in Anderson SC area for home and auto bundle."}

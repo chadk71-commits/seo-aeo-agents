@@ -1,0 +1,34 @@
+# Weekly SEO/AEO cycle, run by Claude Code on GitHub's computers (your laptop can be off).
+# Replaces the desktop scheduled task. Mondays 13:00 UTC = 8 AM EST (9 AM during daylight time).
+# It only writes reports/drafts and commits them; it never deploys the website or edits Google.
+name: Weekly SEO/AEO cycle
+on:
+  schedule:
+    - cron: "0 13 * * 1"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  id-token: write
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Or, to bill your Claude subscription instead of the API:
+          # claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            Follow the instructions in prompts/weekly-cycle.md exactly.
+          # Tools the agents may use. Check this against the current action docs if the run
+          # reports a permissions error.
+          claude_args: "--allowedTools Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"
+      - name: Save the reports to the repo
+        run: |
+          git config user.name "weekly-cycle-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add outputs/ data/ TODO.md memory/ saas/docs/pilot-log.md site/drafts/ 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "cycle: weekly SEO/AEO report $(date -u +%F)"
+          git push

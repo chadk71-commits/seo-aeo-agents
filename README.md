@@ -20,18 +20,8 @@ Or run one specialist, e.g. "Use the review agent". The agents live in `.claude/
 
 A scheduled Claude task also runs every Monday at about 8 AM while the Claude desktop app is open. Its prompt lives outside this repo, in `~/.claude/scheduled-tasks/seo-aeo-weekly-cycle/SKILL.md`.
 
-### Option B: Python / CrewAI script (built, not installed)
-Needs Python 3.10-3.13 and an Anthropic API key (billed separately from a Claude subscription).
-
-```powershell
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-copy .env.example .env   # then fill it in
-python src/main.py
-```
-
-Add a `SERPER_API_KEY` to `.env` so agents can search Google. Results go to `outputs/<date>/seo_aeo_cycle.md`.
+### Option B: GitHub Actions (runs without your computer)
+See .github/workflows/: data-pull.yml (AI-visibility questions + Search Console, Mondays 6 AM ET) and weekly-cycle.yml (Claude cycle, Mondays 8 AM ET). Setup: SETUP.md.
 
 ### Website
 The live website is in its own repo, `chadk71-commits/chadkishagency-website` (plain HTML and CSS at the repo root, no build step). Netlify publishes it automatically on every push to that repo's `main`. Nothing in this repo deploys the site. Agents write page drafts to `site/drafts/` here; once the owner approves a draft, it is copied into the website repo, which publishes it. `site/v4/` here is an old copy from Nov 26, 2026 and is not live.
@@ -47,7 +37,9 @@ The live website is in its own repo, `chadk71-commits/chadkishagency-website` (p
 | `TODO.md` | Running to-do list (mirrored in the dashboard's action plan) |
 | `site/v4/` | Old copy of the website (Nov 26, 2026), not live. Live files are in the `chadkishagency-website` repo. `site/original-2026-03-25/` is the pre-rebuild backup |
 | `saas/docs/` | LocalCite product plan: positioning, PRD, architecture, risks, pilot log |
-| `src/main.py` | Optional CrewAI version |
+| `scripts/` | AI-visibility tracker and Search Console pull |
+| `prompts/weekly-cycle.md` | Weekly cycle instructions |
+| `config/prompt_panel.yaml` | AI-visibility question list |
 
 ## Docs
 - Spec: docs/spec.md

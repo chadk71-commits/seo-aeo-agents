@@ -1,0 +1,28 @@
+# Weekly SEO/AEO cycle (runs every Monday via .github/workflows/weekly-cycle.yml)
+
+> **Before first use:** paste anything extra from your old desktop task
+> (`~/.claude/scheduled-tasks/seo-aeo-weekly-cycle/SKILL.md`) into this file, then delete the desktop task
+> so the cycle doesn't run twice.
+
+Read CLAUDE.md and config/business.md first. Follow every rule in CLAUDE.md (no invented facts, a source for
+every number, "Not verified" labels, insurance compliance, nothing published).
+
+1. **Use the measured data first.** Read the newest rows of:
+   - `data/ai_visibility_summary.csv` and `data/ai_answers.csv` (AI-answer checks, several runs per question,
+     made by the data-pull workflow earlier this morning). Report mention rate, site-cited rate and wrong-address
+     rate per engine, with the 95% ranges, and the change since last week. Treat a change as real only if
+     the ranges don't overlap. Don't rerun your own 8-question search for these numbers.
+   - `data/gsc-weekly.csv` and the newest `data/gsc/queries-*.csv` (Search Console): clicks, impressions,
+     top queries and pages, change vs last week.
+   - Any website check failures noted in the chadkishagency-website repo's Actions (if visible), otherwise skip.
+2. Check listings and the live website as before (`chadkishagency.com`, robots.txt, sitemap, Nextdoor, Yelp, BBB),
+   marking anything you can't fetch as **Not verified** with how to check it by hand.
+3. Run the orchestrator's specialist steps that are due this week (see CLAUDE.md execution order); draft
+   posts and the next page into `site/drafts/`.
+4. Update `TODO.md`, `data/actions.csv`, `data/scorecard.csv` (replace the old `ai_cited` "of 8" row with the
+   new site-cited % from step 1, noting the method changed on 2026-11-29), and add a weekly entry to
+   `saas/docs/pilot-log.md`.
+5. Add to `memory/winning_patterns.md` only lessons backed by a measured change.
+6. Write `outputs/<YYYY-MM-DD>/weekly-report.md`: top 5 actions for the owner first, in plain language.
+
+Never deploy the website, edit the Google Business Profile, post, or reply to reviews.

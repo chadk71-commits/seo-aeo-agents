@@ -1,5 +1,0 @@
-crewai
-crewai-tools
-anthropic
-python-dotenv
-pydantic
