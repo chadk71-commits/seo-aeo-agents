@@ -4,9 +4,18 @@ name: Weekly data pull
 on:
   schedule:
     - cron: "0 11 * * 1"
-  workflow_dispatch: {}        # adds a "Run workflow" button for manual runs
+  workflow_dispatch:           # adds a "Run workflow" button for manual runs
+    inputs:
+      mode:
+        description: "full = ask all questions; preflight = only check key, billing and model; models = list OpenAI model IDs"
+        type: choice
+        default: full
+        options: [full, preflight, models]
 permissions:
   contents: write
+concurrency:
+  group: data-pull          # never run two pulls at once (they would race on the data files)
+  cancel-in-progress: false
 jobs:
   pull:
     runs-on: ubuntu-latest
@@ -19,6 +28,8 @@ jobs:
           python-version: "3.12"
       - run: pip install -r scripts/requirements-scripts.txt
       - name: AI visibility (engines without a key are skipped)
+        id: ai
+        continue-on-error: true   # still save partial results, then fail the run below
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
@@ -28,14 +39,35 @@ jobs:
           PERPLEXITY_MODEL: ${{ vars.PERPLEXITY_MODEL }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
-        run: python scripts/ai_visibility.py
+          # Optional tuning and cost estimates (create these as repository Variables; all can be left unset)
+          AI_CONCURRENCY: ${{ vars.AI_CONCURRENCY }}
+          AI_MAX_RETRIES: ${{ vars.AI_MAX_RETRIES }}
+          OPENAI_PRICE_IN_PER_M: ${{ vars.OPENAI_PRICE_IN_PER_M }}
+          OPENAI_PRICE_OUT_PER_M: ${{ vars.OPENAI_PRICE_OUT_PER_M }}
+          OPENAI_PRICE_PER_SEARCH: ${{ vars.OPENAI_PRICE_PER_SEARCH }}
+          CLAUDE_PRICE_IN_PER_M: ${{ vars.CLAUDE_PRICE_IN_PER_M }}
+          CLAUDE_PRICE_OUT_PER_M: ${{ vars.CLAUDE_PRICE_OUT_PER_M }}
+          CLAUDE_PRICE_PER_SEARCH: ${{ vars.CLAUDE_PRICE_PER_SEARCH }}
+        run: |
+          case "${{ inputs.mode }}" in
+            preflight) python scripts/ai_visibility.py --preflight-only ;;
+            models)    python scripts/ai_visibility.py --list-models ;;
+            *)         python scripts/ai_visibility.py ;;
+          esac
       - name: Search Console
-        if: ${{ env.GSC_SERVICE_ACCOUNT_JSON != '' }}
+        if: ${{ env.GSC_SERVICE_ACCOUNT_JSON != '' && (inputs.mode == '' || inputs.mode == 'full') }}
         run: python scripts/gsc_pull.py
       - name: Save results to the repo
+        if: ${{ always() }}
         run: |
           git config user.name "data-pull-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/
           git diff --cached --quiet || git commit -m "data: weekly AI-visibility + Search Console pull"
+          git pull --rebase origin main
           git push
+      - name: Fail the run if the AI step failed (billing, bad key, bad model, or no answers)
+        if: ${{ steps.ai.outcome == 'failure' }}
+        run: |
+          echo "The AI-visibility step failed. Open that step's log for the exact error and fix."
+          exit 1

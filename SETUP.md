@@ -81,3 +81,22 @@ so old and new results aren't compared as if they were the same test.
 - **range95**: the honest range. If this week's and last week's ranges overlap, the change may be just chance.
 - These are API answers, which can differ from what people see in the ChatGPT app or Google's AI Overviews.
   Use them as a consistent trend line. Check Google's own numbers in Search Console's Generative AI report.
+
+## If an AI engine fails (OpenAI 429, bad key, wrong model)
+In **Actions → Weekly data pull → Run workflow**, set **mode** to:
+- `preflight`: checks the key, billing and model with one tiny request (cheap) and stops. Start here.
+- `models`: lists the OpenAI model IDs your key can use. Copy one into the `OPENAI_MODEL` variable.
+- `full`: the normal run.
+
+The log prints the provider's exact error code and message (keys are always hidden) and a fix:
+- `insufficient_quota` / "exceeded your current quota": out of credits. Add prepaid credits at platform.openai.com → Billing. A ChatGPT subscription does not count.
+- `rate_limit_exceeded`: a temporary limit. The script waits and retries automatically. If it keeps happening, set the variable `AI_CONCURRENCY` to `1`.
+- `invalid_api_key` (401): re-create the key and re-save the secret with no spaces or quotes.
+- `model_not_found` (404): fix `OPENAI_MODEL` using the `models` mode.
+
+A billing, key or model error stops that engine at once (no more requests are sent) and the run turns red.
+Answers already collected this week are kept: running it again only asks the missing questions.
+Each run adds a row per engine to `data/ai_usage.csv` (requests, retries, tokens, web searches). To also see
+estimated dollars, add repository Variables `OPENAI_PRICE_IN_PER_M`, `OPENAI_PRICE_OUT_PER_M`,
+`OPENAI_PRICE_PER_SEARCH` (and the `CLAUDE_...` ones) from each provider's pricing page.
+For lower cost, pick the provider's cheapest model that supports web search for `OPENAI_MODEL`.
