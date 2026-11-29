@@ -7,7 +7,7 @@ Core outcome: more homeowners with vehicles finding the agency through Google Se
 
 ## Stack
 - Claude Code subagents in `.claude/agents/` (primary; uses Claude Code's web search and page reading)
-- Weekly Claude scheduled task, Mondays ~8 AM (prompt in `~/.claude/scheduled-tasks/seo-aeo-weekly-cycle/SKILL.md`, outside this repo)
+- Weekly cycle runs on GitHub (`weekly-cycle.yml`, Mondays); it has no Google sign-in, so it never edits `data/gbp-monthly.csv`. The dashboard's Google profile numbers are updated monthly by a task on the owner's computer (the old desktop task, now monthly and profile-only).
 - Website: static HTML/CSS, no build step, in its own repo `chadk71-commits/chadkishagency-website` (files at the repo root). Netlify (elegant-cat-c63545) publishes it automatically on every push to that repo's `main`. `site/v4/` in this repo is an old copy (Nov 26, 2026) and is NOT live.
 - Dashboard: private Claude artifact fed by the CSVs in `data/`
 - GitHub Actions (`.github/workflows/`): `data-pull.yml` (AI-visibility questions + Search Console, Mondays 11:00 UTC) and `weekly-cycle.yml` (Claude cycle, Mondays 13:00 UTC). Scripts in `scripts/`, question list in `config/prompt_panel.yaml`, cycle prompt in `prompts/weekly-cycle.md`. Setup: SETUP.md

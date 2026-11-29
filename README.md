@@ -18,7 +18,7 @@ Open this folder in Claude Code and ask:
 
 Or run one specialist, e.g. "Use the review agent". The agents live in `.claude/agents/` and have web search and page reading. Results go to `outputs/<date>/`.
 
-A scheduled Claude task also runs every Monday at about 8 AM while the Claude desktop app is open. Its prompt lives outside this repo, in `~/.claude/scheduled-tasks/seo-aeo-weekly-cycle/SKILL.md`.
+The weekly cycle runs on GitHub (Option B below), so your computer doesn't need to be on. A scheduled Claude task on your computer runs monthly to update only the Google profile numbers and the dashboard (its prompt is outside this repo, in `~/.claude/scheduled-tasks/seo-aeo-weekly-cycle/SKILL.md`).
 
 ### Option B: GitHub Actions (runs without your computer)
 See .github/workflows/: data-pull.yml (AI-visibility questions + Search Console, Mondays 6 AM ET) and weekly-cycle.yml (Claude cycle, Mondays 8 AM ET). Setup: SETUP.md.

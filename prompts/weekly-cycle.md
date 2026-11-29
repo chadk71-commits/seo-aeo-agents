@@ -1,8 +1,12 @@
 # Weekly SEO/AEO cycle (runs every Monday via .github/workflows/weekly-cycle.yml)
 
 > **Before first use:** paste anything extra from your old desktop task
-> (`~/.claude/scheduled-tasks/seo-aeo-weekly-cycle/SKILL.md`) into this file, then delete the desktop task
-> so the cycle doesn't run twice.
+> (`~/.claude/scheduled-tasks/seo-aeo-weekly-cycle/SKILL.md`) into this file. Then change the desktop task to run
+> monthly and update ONLY the Google profile numbers and the dashboard (so the weekly cycle doesn't run twice).
+
+**Google profile numbers:** this cycle runs on GitHub with no Google sign-in. Do NOT edit `data/gbp-monthly.csv`
+and never guess profile numbers. Report them from the last saved month and label them with that month's date.
+The owner's monthly computer task updates that file.
 
 Read CLAUDE.md and config/business.md first. Follow every rule in CLAUDE.md (no invented facts, a source for
 every number, "Not verified" labels, insurance compliance, nothing published).

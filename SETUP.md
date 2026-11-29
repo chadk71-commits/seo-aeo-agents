@@ -57,7 +57,9 @@ Set a monthly spending limit in each provider's billing page. Rough size of a ru
 2. Open your old desktop task's instructions (`~/.claude/scheduled-tasks/seo-aeo-weekly-cycle/SKILL.md`) and
    paste anything not already covered into `prompts/weekly-cycle.md`.
 3. In the repo's **Actions** tab, open **Weekly data pull** → **Run workflow** to test. Then **Weekly SEO/AEO cycle** → **Run workflow**.
-4. When both work, **turn off the desktop scheduled task** in the Claude app so it doesn't run twice.
+4. When both work, **change the desktop scheduled task to run monthly and update only the Google profile numbers
+   and the dashboard** (GitHub's computers can't sign in to Google). Don't leave it running the whole weekly cycle,
+   or the cycle will run twice.
 
 What runs every Monday:
 - 6 AM Eastern (11:00 UTC): **data pull** asks the 18 questions in `config/prompt_panel.yaml` 3 times per engine
