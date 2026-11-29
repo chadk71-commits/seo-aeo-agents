@@ -10,7 +10,7 @@ Core outcome: more homeowners with vehicles finding the agency through Google Se
 - Weekly Claude scheduled task, Mondays ~8 AM (prompt in `~/.claude/scheduled-tasks/seo-aeo-weekly-cycle/SKILL.md`, outside this repo)
 - Website: static HTML/CSS, no build step, in its own repo `chadk71-commits/chadkishagency-website` (files at the repo root). Netlify (elegant-cat-c63545) publishes it automatically on every push to that repo's `main`. `site/v4/` in this repo is an old copy (Nov 26, 2026) and is NOT live.
 - Dashboard: private Claude artifact fed by the CSVs in `data/`
-- Optional: CrewAI + Anthropic SDK in `src/main.py` (Claude Sonnet 5.5 by default; not installed)
+- GitHub Actions (`.github/workflows/`): `data-pull.yml` (AI-visibility questions + Search Console, Mondays 11:00 UTC) and `weekly-cycle.yml` (Claude cycle, Mondays 13:00 UTC). Scripts in `scripts/`, question list in `config/prompt_panel.yaml`, cycle prompt in `prompts/weekly-cycle.md`. Setup: SETUP.md
 - No Supabase, Stripe or Resend
 
 ## Rules
@@ -41,11 +41,11 @@ Core outcome: more homeowners with vehicles finding the agency through Google Se
 
 ## Commands
 - Run a cycle: in Claude Code, "Use the orchestrator agent to run a full SEO/AEO cycle." Outputs go to `outputs/<date>/`; review `seo_aeo_cycle.md`.
-- Python version: `pip install -r requirements.txt`, copy `.env.example` to `.env`, `python src/main.py`
+- Data pull locally: `pip install -r scripts/requirements-scripts.txt`, copy `.env.example` to `.env`, `python scripts/ai_visibility.py --dry-run` (no API calls) or without `--dry-run` for real
 - Test: none yet (TODO)
 - Deploy website: only after owner approval, commit the approved files to the `chadkishagency-website` repo's `main` branch; Netlify publishes automatically. Pushing this repo does NOT deploy the site.
 
 ## Current status
 - Done: 11 agents and first full cycle (Nov 25, 2026); website rebuilt (`site/v4/`: redesigned homepage, 4 service pages, privacy policy, schema, sitemap); Google profile optimized; Search Console verified; Jun–Nov baseline and Agency Growth Dashboard; weekly scheduled run; LocalCite plan in `saas/docs/`.
 - Next: see `TODO.md` (top items: Allstate email about the duplicate Hwy 153 listing, approve Google post #1 by Dec 2, restart review requests, Claims and Auto/Home pages).
-- Known issues: duplicate Google listing for the closed Hwy 153 office; old address on ~8 directories; `src/main.py` not installed or tested; no automated tests.
+- Known issues: duplicate Google listing for the closed Hwy 153 office; old address on ~8 directories; the new GitHub Actions workflows are untested until API keys are added; no automated tests.

@@ -29,6 +29,8 @@ jobs:
         run: |
           git config user.name "weekly-cycle-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add outputs/ data/ TODO.md memory/ saas/docs/pilot-log.md site/drafts/ 2>/dev/null || true
+          for p in outputs data TODO.md memory saas/docs/pilot-log.md site/drafts; do
+            [ -e "$p" ] && git add "$p"
+          done
           git diff --cached --quiet || git commit -m "cycle: weekly SEO/AEO report $(date -u +%F)"
           git push
