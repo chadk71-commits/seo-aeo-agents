@@ -36,7 +36,7 @@ Core outcome: more homeowners with vehicles finding the agency through Google Se
 6. AEO / GEO citation readiness
 7. AI Mode optimization
 8. Query fan-out mapping
-9. Deep Search readiness
+9. Deep Search readiness (only if the cycle finds a major research-style gap)
 10. Analytics & next-cycle prioritization
 
 ## Commands
