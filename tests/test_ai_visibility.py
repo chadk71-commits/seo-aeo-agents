@@ -180,3 +180,42 @@ class Freshness(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+check_report = load("check_report")
+
+
+class ReportCheck(unittest.TestCase):
+    def make(self, d, report, todo=""):
+        r = Path(d) / "outputs" / "2026-11-30"; r.mkdir(parents=True)
+        (r / "weekly-report.md").write_text(report, encoding="utf-8")
+        (Path(d) / "TODO.md").write_text(todo, encoding="utf-8")
+        (Path(d) / "data").mkdir(); (Path(d) / "data" / "actions.csv").write_text("", encoding="utf-8")
+        (Path(d) / "site" / "drafts" / "2026-11-30").mkdir(parents=True)
+        (Path(d) / "site" / "drafts" / "2026-11-30" / "gbp-posts.md").write_text("x")
+
+    def test_clean_report_passes(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.make(d, "# R\nSee `site/drafts/2026-11-30/gbp-posts.md` and TODO.md. Notes in outputs/<date>/x.md.")
+            _, problems = check_report.check(Path(d), "2026-11-30")
+        self.assertEqual(problems, [])
+
+    def test_placeholder_and_missing_file_are_caught(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.make(d, "# R\n## Claims\nCLAIMS_SECTION\nDraft: `site/drafts/2026-11-30/claims.html`\n",
+                      todo="- review (site/drafts/2026-11-30/claims.html)\n")
+            _, problems = check_report.check(Path(d), "2026-11-30")
+        text = " | ".join(problems)
+        self.assertIn("CLAIMS_SECTION", text)
+        self.assertIn("claims.html", text)
+        self.assertTrue(any(p.startswith("TODO.md names") for p in problems))
+
+    def test_missing_report_fails_and_banner_is_added_once(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "outputs").mkdir()
+            self.assertIsNotNone(check_report.check(Path(d), "2026-11-30")[1])
+            self.make(Path(d) / "x", "# R\nFIXME\n")
+            rp = Path(d) / "x" / "outputs" / "2026-11-30" / "weekly-report.md"
+            report, problems = check_report.check(Path(d) / "x", "2026-11-30")
+            check_report.annotate(report, problems); check_report.annotate(report, problems)
+            self.assertEqual(rp.read_text().count("AUTOMATIC CHECK FAILED"), 1)

@@ -37,4 +37,9 @@ every number, "Not verified" labels, insurance compliance, nothing published).
 5. Add to `memory/winning_patterns.md` only lessons backed by a measured change.
 6. Write `outputs/<YYYY-MM-DD>/weekly-report.md`: top 5 actions for the owner first, in plain language.
 
+7. **Before you finish, check your own work.** Run `ls` on every file you mention in the report, `TODO.md` or
+   `data/actions.csv`. If a draft or output file does not exist, either create it or say plainly that it was NOT
+   created; never list it as "in progress" or "waiting on you". Make sure no placeholder text is left in the report
+   (for example a line that only says `SOMETHING_SECTION`). An automatic check fails the run if you leave either.
+
 Never deploy the website, edit the Google Business Profile, post, or reply to reviews.

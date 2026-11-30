@@ -31,7 +31,7 @@ Two tracks in one project: **A. Agency** (your live SEO/AEO work) and **B. Local
 
 ## Website (Claude builds, you approve; plan: outputs/2026-11-25/design-plan.md)
 - [ ] About Chad Kish / Team page: needs a photo of you + team and a short bio
-- [ ] **Review the Claims help page draft** (site/drafts/2026-11-30/claims.html; notes in outputs/2026-11-30/services.md), then Auto and Home pages
+- [ ] **Claims help page: draft NOT created yet** (the 2026-11-30 run reported one, but no file was saved; ask Claude to draft it), then Auto and Home pages
 - [ ] Optional: simple analytics (Plausible/Fathom or GA4); Search Console is done
 - [ ] Add real local boat details (marinas/ramps you work with) to /boat-insurance
 - [ ] Recheck SC boat-insurance bills (S.26, H.3846, H.3771) before boating season

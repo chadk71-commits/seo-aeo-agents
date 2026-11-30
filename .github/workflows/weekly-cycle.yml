@@ -32,6 +32,10 @@ jobs:
           # Tools the agents may use. Check this against the current action docs if the run
           # reports a permissions error.
           claude_args: "--allowedTools Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"
+      - name: Check the report (placeholders, files it names must exist)
+        id: report_check
+        continue-on-error: true   # still save the report (with a warning banner), then fail the run below
+        run: python scripts/check_report.py
       - name: Save the reports to the repo
         env:
           GH_TOKEN: ${{ github.token }}
@@ -46,3 +50,8 @@ jobs:
           git diff --cached --quiet || git commit -m "cycle: weekly SEO/AEO report $(date -u +%F)"
           git pull --rebase origin main
           git push
+      - name: Fail the run if the report check failed
+        if: ${{ steps.report_check.outcome == 'failure' }}
+        run: |
+          echo "The report has a placeholder or names files that were not saved. See the 'Check the report' step and the banner at the top of the report."
+          exit 1
