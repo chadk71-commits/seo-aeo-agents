@@ -13,7 +13,7 @@ Two tracks in one project: **A. Agency** (your live SEO/AEO work) and **B. Local
   - Close duplicate Google listing at 4891 SC-153 Ste B (keep 671-1117 working)
   - Who manages/syncs the main Google profile (phone and website reverted before)
   - Marketing pre-approval rules; privacy policy review; multi-policy discount wording on /home-and-auto-bundle
-- [ ] **Approve post #1** (Pickens parade, Dec 4; date rechecked 11/30) by Dec 2, and post #2 (Anderson, Dec 3). Drafts: site/drafts/2026-11-30/gbp-posts.md
+- [x] ~~Approve post #1 (Pickens parade) and post #2 (Anderson)~~ CANCELLED by owner 2026-11-30; nothing was posted. Post #3 (Easley) is still a draft in site/drafts/2026-11-30/gbp-posts.md
 - [ ] **Restart asking for reviews** (process + templates: outputs/2026-11-25/review.md). Newest review is ~9 weeks old.
 - [ ] **Fix Nextdoor**: still showed another agent's phone (412) 607-8425 and email on 11/30. Claim the page or use Nextdoor's "report incorrect info"; your edit didn't stick
 - [ ] Send a test quote through chadkishagency.com to confirm the form still emails you

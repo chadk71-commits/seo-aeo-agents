@@ -1,5 +1,7 @@
 # Google Business Profile posts: drafts for the week of 2026-11-30
 
+**CANCELLED 2026-11-30: the owner cancelled posts 1 and 2 (Pickens, Anderson). Nothing was posted. Do not post them or suggest them again. Post 3 is still a draft.**
+
 **Status: DRAFT. Do not post until the owner approves each post.** Copy is from `outputs/2026-11-25/content-strategy.md` (posts 1–3). Event dates were rechecked on 2026-11-30.
 
 **Phone note (correction to content-strategy.md, flag 1):** don't switch the profile's main number. CLAUDE.md says to keep (864) 222-3769 as the main number, so the post's "Call" button will dial 222-3769. That number also rings the office (it goes to the sales team). The post text gives (864) 859-3985.
