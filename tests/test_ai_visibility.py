@@ -210,6 +210,14 @@ class ReportCheck(unittest.TestCase):
         self.assertIn("claims.html", text)
         self.assertTrue(any(p.startswith("TODO.md names") for p in problems))
 
+    def test_check_ignores_its_own_banner(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.make(d, "# R\nFine.\n")
+            rp = Path(d) / "outputs" / "2026-11-30" / "weekly-report.md"
+            check_report.annotate(rp, ["TODO text: 'TODO'"])
+            self.assertIn("AUTOMATIC CHECK FAILED", rp.read_text())
+            self.assertEqual(check_report.check(Path(d), "2026-11-30")[1], [])
+
     def test_missing_report_fails_and_banner_is_added_once(self):
         with tempfile.TemporaryDirectory() as d:
             (Path(d) / "outputs").mkdir()

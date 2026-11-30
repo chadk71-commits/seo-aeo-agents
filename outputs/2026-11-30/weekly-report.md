@@ -1,7 +1,5 @@
 # Weekly report: Monday 2026-11-30
 
-> **AUTOMATIC CHECK FAILED: this report may be incomplete.** See the problems listed below the title.
-> - TODO/TBD/placeholder text: 'placeholder'
 Chad Kish: Allstate Insurance, 114 NW Main St, Easley SC. This is the first automatic Monday run. Nothing was published or changed on Google or the website.
 
 ## Your top 5 actions this week

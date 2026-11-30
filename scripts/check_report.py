@@ -23,6 +23,20 @@ PLACEHOLDERS = [
 ]
 
 
+def strip_banner(text):
+    """Remove a warning banner written by an earlier failed check, so the check never reads its own output."""
+    out, skipping = [], False
+    for line in text.split("\n"):
+        if line.startswith(BANNER.strip()):
+            skipping = True
+            continue
+        if skipping and (line.startswith("> - ") or not line.strip()):
+            continue
+        skipping = False
+        out.append(line)
+    return "\n".join(out)
+
+
 def find_report(root, date):
     p = root / "outputs" / date / "weekly-report.md"
     if p.exists():
@@ -53,7 +67,7 @@ def check(root=ROOT, date=None):
     if rdate != date:
         problems.append(f"no report for {date}; newest is {rdate}")
     text = report.read_text(encoding="utf-8", errors="replace")
-    body = text.replace(BANNER, "")
+    body = strip_banner(text)
     for rx, what in PLACEHOLDERS:
         for m in rx.finditer(body):
             problems.append(f"{what}: '{m.group(0).strip()[:60]}'")
