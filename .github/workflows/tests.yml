@@ -1,0 +1,19 @@
+# Runs the unit tests (error classification, backoff, scoring, resume, freshness) on every change
+# to the scripts, config or tests. No API keys are used; nothing calls a real AI provider.
+name: Tests
+on:
+  push:
+    paths: ["scripts/**", "tests/**", "config/**", ".github/workflows/tests.yml"]
+  pull_request:
+    paths: ["scripts/**", "tests/**", "config/**"]
+  workflow_dispatch: {}
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r scripts/requirements-scripts.txt
+      - run: python -m unittest discover -s tests -v

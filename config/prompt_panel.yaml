@@ -7,9 +7,8 @@ brand_patterns:                # how we recognise the agency in an answer (case-
 own_domain: chadkishagency.com
 correct_address_patterns:
   - "114\\s*N\\.?W\\.?\\s*Main"
-wrong_address_patterns:        # the closed Hwy 153 office
-  - "4891"
-  - "(hwy|highway|sc)[\\s-]*153"
+wrong_address_patterns:        # the closed Hwy 153 office. Street number only: plain "Hwy 153" also matches
+  - "\\b4891\\s+(hwy|highway|sc|s\\.c\\.)"   # other agents' offices on that long road (e.g. 3401/3121 Hwy 153)
 competitors:                   # from config/business.md (research 2026-11-25)
   - Johnny Harvin
   - Sara Turgeon

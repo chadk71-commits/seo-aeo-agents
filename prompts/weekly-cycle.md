@@ -13,9 +13,17 @@ every number, "Not verified" labels, insurance compliance, nothing published).
 
 1. **Use the measured data first.** Read the newest rows of:
    - `data/ai_visibility_summary.csv` and `data/ai_answers.csv` (AI-answer checks, several runs per question,
-     made by the data-pull workflow earlier this morning). Report mention rate, site-cited rate and wrong-address
-     rate per engine, with the 95% ranges, and the change since last week. Treat a change as real only if
-     the ranges don't overlap. Don't rerun your own 8-question search for these numbers.
+     made by the data-pull workflow earlier this morning). Use the rows with `segment` = `unbranded` as the
+     visibility numbers; report `brand` rows separately (brand questions name the agency, so they always look good).
+     Rows with no `segment` are older, all-questions rows. Report mention rate, site-cited rate (`own_site_cited`:
+     the engine listed chadkishagency.com as a source; `own_site_text` is only the domain typed in the answer text)
+     and wrong-address rate (the closed office's street number, 4891, given as the agency's address;
+     `old_address_flagged` is the answer calling it old/closed), per engine, with the 95% ranges, and the change
+     since last week. Treat a change as real only if the ranges don't overlap. Don't rerun your own 8-question
+     search for these numbers.
+   - **Freshness:** the workflow passes a "Data freshness check" line at the top of this run. If it says STALE,
+     INCOMPLETE or MISSING for a source, report that source as unavailable with its date. Never present stale,
+     failed or missing measurements as current, and never turn missing data into 0%.
    - `data/gsc-weekly.csv` and the newest `data/gsc/queries-*.csv` (Search Console): clicks, impressions,
      top queries and pages, change vs last week.
    - Any website check failures noted in the chadkishagency-website repo's Actions (if visible), otherwise skip.

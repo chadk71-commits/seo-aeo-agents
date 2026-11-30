@@ -48,6 +48,8 @@ Outputs:
 import argparse, concurrent.futures as cf, csv, datetime as dt, json, math, os, random, re, sys, threading, time
 from pathlib import Path
 
+from urllib.parse import urlparse
+
 import requests
 import yaml
 
@@ -322,20 +324,87 @@ class Runner:
 
 
 # ---------- scoring ----------
+HEDGE_RE = re.compile(r"\b(older|previous(ly)?|former(ly)?|closed|outdated|out[- ]of[- ]date|moved|no longer|"
+                      r"old address|stale|different (location|address))\b", re.I)
+DEFAULT_OTHER_AGENT = [r"chad\s+(?!kish)[a-z]+"]  # e.g. "Chad Cebula", a different agent at the old street address
+
+
 def any_match(patterns, text):
     return any(re.search(p, text, re.I) for p in patterns)
 
 
+def last_end(patterns, text):
+    pos = -1
+    for p in patterns:
+        for m in re.finditer(p, text, re.I):
+            pos = max(pos, m.end())
+    return pos
+
+
+def address_flags(cfg, text):
+    """(wrong, old_flagged) for the closed-office address.
+    wrong        = the old address is given as the agency's address.
+    old_flagged  = the answer itself calls the address old/closed/previous (not counted as wrong).
+    Ignored when another agent's name is the nearest name before the address."""
+    others = list(cfg.get("other_agent_patterns", DEFAULT_OTHER_AGENT)) + [re.escape(c) for c in cfg.get("competitors", [])]
+    wrong = flagged = 0
+    for pat in cfg["wrong_address_patterns"]:
+        for m in re.finditer(pat, text, re.I):
+            before = text[max(0, m.start() - 160):m.start()]
+            if last_end(others, before) > last_end(cfg["brand_patterns"], before):
+                continue
+            if HEDGE_RE.search(text[max(0, m.start() - 160):m.end() + 120]):
+                flagged = 1
+            else:
+                wrong = 1
+    return wrong, flagged
+
+
+def structured_urls(raw):
+    """URLs the engine itself reports as sources or search results (not URLs typed into the answer text)."""
+    out = []
+
+    def walk(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k in ("url", "uri") and isinstance(v, str):
+                    out.append(v)
+                elif k == "citations" and isinstance(v, list):
+                    out.extend(c for c in v if isinstance(c, str))
+                elif k == "web" and isinstance(v, dict) and isinstance(v.get("title"), str):
+                    out.append(v["title"])  # Gemini hides the URL behind a redirect but puts the domain in the title
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(raw)
+    return out
+
+
+def is_own_domain(u, domain):
+    u = u.strip().lower()
+    if u in (domain, "www." + domain):
+        return True
+    try:
+        host = urlparse(u).hostname or ""
+    except ValueError:
+        return False
+    return host == domain or host.endswith("." + domain)  # not "chadkishagency.com.evil.net"
+
+
 def score(cfg, text, raw):
-    raw_s = json.dumps(raw)
-    urls = sorted(set(u.rstrip(".,;") for u in URL_RE.findall(raw_s + " " + text)))
+    s_urls = structured_urls(raw)
+    text_urls = [u.rstrip(".,;") for u in URL_RE.findall(text)]
     domain = cfg["own_domain"].lower()
+    wrong, flagged = address_flags(cfg, text)
+    urls = sorted(set(u.rstrip(".,;") for u in s_urls + text_urls if u.startswith("http")))
     return {
         "mentioned": int(any_match(cfg["brand_patterns"], text)),
-        # Gemini returns redirect links but puts the domain in the title, so search the whole raw JSON
-        "own_site_cited": int(domain in raw_s.lower()),
+        "own_site_cited": int(any(is_own_domain(u, domain) for u in s_urls)),  # engine lists our site as a source
+        "own_site_text": int(domain in text.lower()),                          # domain only typed in the answer text
         "correct_address": int(any_match(cfg["correct_address_patterns"], text)),
-        "wrong_address": int(any_match(cfg["wrong_address_patterns"], text)),
+        "wrong_address": wrong,
+        "old_address_flagged": flagged,
         "competitors_named": "|".join(c for c in cfg["competitors"] if re.search(re.escape(c), text, re.I)),
         "cited_urls": " ".join(urls[:25]),
     }
@@ -350,6 +419,39 @@ def wilson(k, n, z=1.96):
 
 
 # ---------- CSV + resume ----------
+SEGMENTS = ("all", "unbranded", "brand")
+STAT_KEYS = ("mentioned", "own_site_cited", "own_site_text", "wrong_address", "old_address_flagged")
+
+
+def seg_rows(ok, intents, seg):
+    if seg == "all":
+        return ok
+    brand = lambda r: intents.get(r["question_id"], "") == "brand"
+    return [r for r in ok if brand(r) == (seg == "brand")]
+
+
+def stats(rows):
+    n = len(rows)
+    out = {"answers": n}
+    for key in STAT_KEYS:
+        k = sum(int(r.get(key) or 0) for r in rows)
+        lo, hi = wilson(k, n)
+        out[f"{key}_pct"] = round(100 * k / n, 1) if n else ""
+        out[f"{key}_range95"] = f"{100*lo:.0f}-{100*hi:.0f}%" if n else ""
+    return out
+
+
+def rescored(cfg, data, row):
+    """Re-score an earlier answer from its saved raw response, so old and new rows use the same rules."""
+    f = data / "ai_raw" / row["date"] / f"{row['run_id']}_{row['engine']}_{row['question_id']}_{row['sample']}.json"
+    try:
+        raw = json.loads(f.read_text(encoding="utf-8"))
+        text, _ = SPECS[row["engine"]]().parse(raw)
+        return dict(row, **score(cfg, text, raw))
+    except Exception:
+        return row
+
+
 def append_csv(path, rows):
     """Append rows; if new columns appear, rewrite the file with the merged header."""
     if not rows:
@@ -519,8 +621,8 @@ def main():
                    "model": r.spec.model, "method": "dry-run" if a.dry_run else "api", "question_id": q["id"],
                    "intent": q.get("intent", ""), "sample": s, "error": err}
             row.update(score(cfg, text, raw) if not err else
-                       {"mentioned": "", "own_site_cited": "", "correct_address": "", "wrong_address": "",
-                        "competitors_named": "", "cited_urls": ""})
+                       {"mentioned": "", "own_site_cited": "", "own_site_text": "", "correct_address": "",
+                        "wrong_address": "", "old_address_flagged": "", "competitors_named": "", "cited_urls": ""})
             if not a.dry_run:
                 time.sleep(env_num("AI_REQUEST_DELAY", 0.5))
             return row
@@ -547,32 +649,36 @@ def main():
     append_csv(data / "ai_answers.csv", rows)
     append_csv(data / "ai_usage.csv", usage_rows)
 
-    # summary covers the whole ISO week (earlier successes + this run), one row per engine
-    merged = dict(done)
+    # summary covers the whole ISO week (earlier successes re-scored with today's rules + this run),
+    # one row per engine and segment (all / unbranded / brand)
+    intents = {q["id"]: q.get("intent", "") for q in cfg["questions"]}
+    merged = {k: rescored(cfg, data, v) for k, v in done.items()}
     for x in rows:
         if not x["error"]:
             merged[(x["engine"], x["question_id"], str(x["sample"]))] = x
     summary = []
     for n, r in runners.items():
         ok = [v for k, v in merged.items() if k[0] == n]
-        cnt = len(ok)
-        out = {"run_id": run_id, "date": today, "panel_version": cfg["version"], "engine": n, "method": method,
-               "answers": cnt, "errors": r.failed, "skipped": r.skipped, "halted": r.halt_reason}
-        for key in ("mentioned", "own_site_cited", "wrong_address"):
-            k = sum(int(v[key]) for v in ok); lo, hi = wilson(k, cnt)
-            out[f"{key}_pct"] = round(100 * k / cnt, 1) if cnt else ""
-            out[f"{key}_range95"] = f"{100*lo:.0f}-{100*hi:.0f}%" if cnt else ""
-        summary.append(out)
+        for seg in SEGMENTS:
+            out = {"run_id": run_id, "date": today, "panel_version": cfg["version"], "engine": n, "segment": seg,
+                   "method": method}
+            if seg == "all":
+                out.update({"errors": r.failed, "skipped": r.skipped, "halted": r.halt_reason})
+            out.update(stats(seg_rows(ok, intents, seg)))
+            summary.append(out)
     append_csv(data / "ai_visibility_summary.csv", summary)
 
-    print("RESULTS (this ISO week, all successful answers)")
-    for s in summary:
-        print(f"{s['engine']:>10}: mentioned {s['mentioned_pct']}% ({s['mentioned_range95']}), "
-              f"site cited {s['own_site_cited_pct']}% ({s['own_site_cited_range95']}), "
-              f"wrong address {s['wrong_address_pct']}%, n={s['answers']}, errors={s['errors']}, "
-              f"skipped={s['skipped']}")
-        if s["answers"] == 0 and not a.dry_run:
-            exit_code = 1
+    print("RESULTS (this ISO week, all successful answers). Unbranded is the honest visibility number.")
+    for s_ in summary:
+        if s_["segment"] == "all":
+            print(f"{s_['engine']:>10} all: n={s_['answers']}, errors={s_['errors']}, skipped={s_['skipped']}")
+            if s_["answers"] == 0 and not a.dry_run:
+                exit_code = 1
+        else:
+            print(f"{'':>10} {s_['segment']:>9}: mentioned {s_['mentioned_pct']}% ({s_['mentioned_range95']}), "
+                  f"site cited {s_['own_site_cited_pct']}% ({s_['own_site_cited_range95']}), "
+                  f"wrong address {s_['wrong_address_pct']}% (+{s_['old_address_flagged_pct']}% flagged old), "
+                  f"n={s_['answers']}")
     print("USAGE (this run)")
     for u in usage_rows:
         c = f"~${u['est_cost_usd']}" if u["est_cost_usd"] != "" else "cost n/a"

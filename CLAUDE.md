@@ -42,10 +42,10 @@ Core outcome: more homeowners with vehicles finding the agency through Google Se
 ## Commands
 - Run a cycle: in Claude Code, "Use the orchestrator agent to run a full SEO/AEO cycle." Outputs go to `outputs/<date>/`; review `seo_aeo_cycle.md`.
 - Data pull locally: `pip install -r scripts/requirements-scripts.txt`, copy `.env.example` to `.env`, `python scripts/ai_visibility.py --dry-run` (no API calls) or without `--dry-run` for real
-- Test: none yet (TODO)
+- Test: `python -m unittest discover -s tests` (also runs on GitHub as the "Tests" workflow; no API keys needed)
 - Deploy website: only after owner approval, commit the approved files to the `chadkishagency-website` repo's `main` branch; Netlify publishes automatically. Pushing this repo does NOT deploy the site.
 
 ## Current status
 - Done: 11 agents and first full cycle (Nov 25, 2026); website rebuilt (`site/v4/`: redesigned homepage, 4 service pages, privacy policy, schema, sitemap); Google profile optimized; Search Console verified; Jun–Nov baseline and Agency Growth Dashboard; weekly scheduled run; LocalCite plan in `saas/docs/`.
 - Next: see `TODO.md` (top items: Allstate email about the duplicate Hwy 153 listing, approve Google post #1 by Dec 2, restart review requests, Claims and Auto/Home pages).
-- Known issues: duplicate Google listing for the closed Hwy 153 office; old address on ~8 directories; the new GitHub Actions workflows are untested until API keys are added; no automated tests.
+- Known issues: duplicate Google listing for the closed Hwy 153 office; old address on ~8 directories; the new GitHub Actions workflows are untested until API keys are added; unit tests cover only the data-pull scripts (none for the agents or website).

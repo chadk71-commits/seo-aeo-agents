@@ -15,6 +15,12 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check that the weekly data is fresh and complete
+        id: fresh
+        run: python scripts/data_freshness.py
       - uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -22,6 +28,7 @@ jobs:
           # claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: |
             Follow the instructions in prompts/weekly-cycle.md exactly.
+            Data freshness check (computed before this run): ${{ steps.fresh.outputs.message }}
           # Tools the agents may use. Check this against the current action docs if the run
           # reports a permissions error.
           claude_args: "--allowedTools Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"
