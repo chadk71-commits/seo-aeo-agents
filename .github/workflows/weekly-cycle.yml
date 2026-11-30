@@ -33,11 +33,16 @@ jobs:
           # reports a permissions error.
           claude_args: "--allowedTools Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"
       - name: Save the reports to the repo
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "weekly-cycle-bot"
           git config user.email "actions@users.noreply.github.com"
+          # The Claude action removes the checkout's saved git login, so push with the workflow token explicitly.
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
           for p in outputs data TODO.md memory saas/docs/pilot-log.md site/drafts; do
             [ -e "$p" ] && git add "$p"
           done
           git diff --cached --quiet || git commit -m "cycle: weekly SEO/AEO report $(date -u +%F)"
+          git pull --rebase origin main
           git push
