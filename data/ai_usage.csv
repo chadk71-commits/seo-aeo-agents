@@ -1,3 +1,5 @@
 run_id,date,engine,model,requests,retries,answers_ok,answers_failed,skipped,input_tokens,output_tokens,web_searches,est_cost_usd,cost_note,halted
 20261129T2257Z,2026-11-29,openai,gpt-6-luna,56,0,54,0,0,993594,37520,101,,set *_PRICE_* variables to estimate cost,
 20261129T2257Z,2026-11-29,claude,claude-sonnet-5-5,2,0,0,0,0,2827,4,0,,set *_PRICE_* variables to estimate cost,
+20261130T0037Z,2026-11-30,openai,gpt-6-luna,56,0,54,0,0,1030816,39062,103,,set *_PRICE_* variables to estimate cost,
+20261130T0037Z,2026-11-30,claude,claude-sonnet-5-5,56,0,54,0,0,869086,57579,70,,set *_PRICE_* variables to estimate cost,
