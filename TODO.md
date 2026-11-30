@@ -13,14 +13,17 @@ Two tracks in one project: **A. Agency** (your live SEO/AEO work) and **B. Local
   - Close duplicate Google listing at 4891 SC-153 Ste B (keep 671-1117 working)
   - Who manages/syncs the main Google profile (phone and website reverted before)
   - Marketing pre-approval rules; privacy policy review; multi-policy discount wording on /home-and-auto-bundle
-- [ ] **Approve post #1** (Pickens parade, Dec 4) by Dec 2 (calendar: outputs/2026-11-25/content-strategy.md)
+- [ ] **Approve post #1** (Pickens parade, Dec 4; date rechecked 11/30) by Dec 2, and post #2 (Anderson, Dec 3). Drafts: site/drafts/2026-11-30/gbp-posts.md
 - [ ] **Restart asking for reviews** (process + templates: outputs/2026-11-25/review.md). Newest review is ~9 weeks old.
-- [ ] **Recheck Nextdoor** (showed another agent's phone (412) 607-8425 and email right after your 11/25 update)
+- [ ] **Fix Nextdoor**: still showed another agent's phone (412) 607-8425 and email on 11/30. Claim the page or use Nextdoor's "report incorrect info"; your edit didn't stick
 - [ ] Send a test quote through chadkishagency.com to confirm the form still emails you
 - [ ] Start asking new callers "How did you hear about us?"
+- [ ] **Add the site to Bing Webmaster Tools** (sign in, import from Search Console, submit sitemap). On 11/30 neither AI engine cited chadkishagency.com in any answer, and the site didn't appear in a web search index (site: search, 11/30)
+- [ ] Ask Allstate to link chadkishagency.com from your agent page; add it to Facebook and Yelp
 
 ## Listings cleanup (you)
 - [ ] Update old Hwy 153 address on Yelp, BBB, Yellow Pages, Superpages, D&B, dandb, Yahoo Local (list in outputs/2026-11-25/research.md)
+  - Yellow Pages has **two** listings: #546842635 (4891 Highway 153, 671-1117) and #543543629 (shows **123 NE Main St**, a wrong street; seen 11/30)
 - [ ] Merge or remove duplicate Facebook page (facebook.com/profile.php?id=100089606085761)
 - [ ] Recheck Google Maps shows chadkishagency.com as the website (edit was under review 11/25)
 - [ ] Add 3–5 real photos to Google profile (team, front desk, storefront)
@@ -28,7 +31,7 @@ Two tracks in one project: **A. Agency** (your live SEO/AEO work) and **B. Local
 
 ## Website (Claude builds, you approve; plan: outputs/2026-11-25/design-plan.md)
 - [ ] About Chad Kish / Team page: needs a photo of you + team and a short bio
-- [ ] Claims help page, then Auto and Home pages
+- [ ] **Review the Claims help page draft** (site/drafts/2026-11-30/claims.html; notes in outputs/2026-11-30/services.md), then Auto and Home pages
 - [ ] Optional: simple analytics (Plausible/Fathom or GA4); Search Console is done
 - [ ] Add real local boat details (marinas/ramps you work with) to /boat-insurance
 - [ ] Recheck SC boat-insurance bills (S.26, H.3846, H.3771) before boating season

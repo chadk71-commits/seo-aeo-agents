@@ -2,8 +2,9 @@ key,measure,value,unit,as_of,where_it_comes_from,status
 google_reviews,Google reviews,177,reviews,2026-11-25,Google Business Profile,baseline
 google_rating,Google rating,4.5,stars,2026-11-25,Google Business Profile,baseline
 days_since_review,Days since newest Google review,63,days,2026-11-25,Google Business Profile (newest review about 9 weeks old),watch
-ai_cited,AI-answer checks that showed your site,0,of 8,2026-11-25,Weekly search check of 8 buyer questions,baseline
-ai_wrong_address,AI-answer checks showing a wrong address,2,of 8,2026-11-25,Weekly search check of 8 buyer questions,problem
+ai_cited,Unbranded AI answers citing chadkishagency.com (ChatGPT + Claude),0,% (95% range 0-8% per engine; 45 answers each),2026-11-30,"data/ai_visibility_summary.csv run 20261130T0051Z, segment unbranded. Method changed 2026-11-29: was a manual check of 8 search questions (0 of 8 on 2026-11-25); now 15 non-brand questions x 3 tries per engine via API",baseline
+ai_wrong_address,Unbranded AI answers giving the closed 4891 Hwy 153 address,0,"% (95% range 0-8% per engine); brand questions: Claude 1 of 9 (11%, range 2-44%), ChatGPT 0 of 9",2026-11-30,data/ai_visibility_summary.csv run 20261130T0051Z. Method changed 2026-11-29 (was 2 of 8 manual checks on 2026-11-25),watch
+ai_mentioned,Unbranded AI answers that name the agency,ChatGPT 8.9 / Claude 15.6,% (95% ranges 4-21% / 8-29%; 45 answers each),2026-11-30,"data/ai_visibility_summary.csv run 20261130T0051Z, segment unbranded",baseline
 quote_forms_90d,Website quote requests (last 90 days),1,requests,2026-11-25,Netlify Forms (one was a test on Nov 24),watch
 site_pages,Pages live on chadkishagency.com,6,pages,2026-11-25,sitemap.xml submitted to Search Console,baseline
 duplicate_listing,Duplicate Google listing (closed Hwy 153 office),1,listings,2026-11-25,Google Search,problem
