@@ -15,7 +15,7 @@ Two tracks in one project: **A. Agency** (your live SEO/AEO work) and **B. Local
   - Marketing pre-approval rules; privacy policy review; multi-policy discount wording on /home-and-auto-bundle
 - [x] ~~Approve post #1 (Pickens parade) and post #2 (Anderson)~~ CANCELLED by owner 2026-11-30; nothing was posted. Post #3 (Easley) is still a draft in site/drafts/2026-11-30/gbp-posts.md
 - [ ] **Restart asking for reviews** (process + templates: outputs/2026-11-25/review.md). Newest review is ~9 weeks old.
-- [ ] **Fix Nextdoor**: still showed another agent's phone (412) 607-8425 and email on 11/30. Claim the page or use Nextdoor's "report incorrect info"; your edit didn't stick
+- [ ] **Fix Nextdoor**: still showed another agent's phone (412) 607-8425 and email on 11/30 and again on 12/1. Claim the page or use Nextdoor's "report incorrect info"; your edit didn't stick
 - [ ] Send a test quote through chadkishagency.com to confirm the form still emails you
 - [ ] Start asking new callers "How did you hear about us?"
 - [ ] **Add the site to Bing Webmaster Tools** (sign in, import from Search Console, submit sitemap). On 11/30 neither AI engine cited chadkishagency.com in any answer, and the site didn't appear in a web search index (site: search, 11/30)
@@ -31,7 +31,7 @@ Two tracks in one project: **A. Agency** (your live SEO/AEO work) and **B. Local
 
 ## Website (Claude builds, you approve; plan: outputs/2026-11-25/design-plan.md)
 - [ ] About Chad Kish / Team page: needs a photo of you + team and a short bio
-- [ ] **Claims help page: draft NOT created yet** (the 2026-11-30 run reported one, but no file was saved; ask Claude to draft it), then Auto and Home pages
+- [ ] **Approve the Claims help page draft**: `site/drafts/2026-12-01/claims-help.html` (created 2026-12-01). Then Claude drafts the Auto and Home pages
 - [ ] Optional: simple analytics (Plausible/Fathom or GA4); Search Console is done
 - [ ] Add real local boat details (marinas/ramps you work with) to /boat-insurance
 - [ ] Recheck SC boat-insurance bills (S.26, H.3846, H.3771) before boating season
