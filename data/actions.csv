@@ -2,39 +2,40 @@ rank,track,action,owner,effort,status
 1,Agency,"Email Allstate: close duplicate Hwy 153 listing, who controls the Google profile, pre-approval rules, privacy policy and discount wording",Chad,15 min,open
 2,Agency,Google posts #1 (Pickens) and #2 (Anderson): CANCELLED by owner 2026-11-30; nothing was posted,Chad,5 min,cancelled
 3,Agency,Restart compliant review requests after binding and renewal,Chad + staff,1 hr setup,open
-4,Agency,"Nextdoor still shows another agent (phone 412-607-8425 and another agent's email), rechecked 12/1: claim or report the page",Chad,5 min,open
+4,Agency,"Nextdoor still shows another agent (phone 412-607-8425 and another agent's email), rechecked 12/8: claim or report the page",Chad,5 min,open
 5,Agency,Send a test quote through chadkishagency.com,Chad,5 min,open
 6,Agency,"Ask new callers ""How did you hear about us?""",Chad + staff,ongoing,open
 7,Agency,Add chadkishagency.com to Bing Webmaster Tools (import from Search Console) and submit the sitemap,Chad + Claude,15 min,open
 8,Agency,"Link chadkishagency.com from the Allstate agent page, Facebook and Yelp (ask Allstate about the agent page)",Chad,30 min,open
 9,LocalCite,Read Appearify pilot terms; continue or get written clearance (blocker),Chad,30 min,open
 10,LocalCite,Check Allstate agreement on outside business; request written approval (blocker),Chad,1 call,open
-11,Agency,"Fix wrong addresses: Yelp, BBB, Yellow Pages (two listings: one 4891 Hwy 153, still wrong on 12/1; one 123 NE Main St), Superpages, D&B, Yahoo Local",Chad,2-3 hrs,open
+11,Agency,"Fix wrong addresses: Yelp, BBB, Yellow Pages (two listings, both still wrong on 12/8: #546842635 shows 4891 Highway 153 + 671-1117; #543543629 shows 123 NE Main St), Superpages, D&B, Yahoo Local",Chad,2-3 hrs,open
 12,Agency,Merge or remove the duplicate Facebook page,Chad,15 min,open
 13,Agency,"Add 3-5 real photos to the Google profile (team, front desk, storefront)",Chad,30 min,open
 14,Agency,About Chad Kish / Team page (needs a photo and short bio),Claude + Chad,2 hrs,open
 15,Agency,Approve the Claims help page draft (site/drafts/2026-12-01/claims-help.html; created 2026-12-01),Chad,10 min,waiting on owner
-16,Agency,Auto and Home insurance pages,Claude,3 hrs,open
-17,Agency,"Monthly: add phone-log calls (859-3985, 671-1117) and new policies by line",Chad,20 min/month,open
-18,Agency,Decide whether to post replies to old 1-2 star reviews,Chad,20 min,open
-19,Agency,"Earn local mentions: chambers, Bing Places, Apple Business Connect",Chad,1 hr/week,open
-20,Agency,Recheck Google Maps shows chadkishagency.com as the website,Claude (weekly run),automatic,open
-21,LocalCite,Set the 90-day go/no-go test using this dashboard,Chad,30 min,open
-22,LocalCite,Choose the name (LocalCite recommended) after a trademark check,Chad,1 hr,open
-23,LocalCite,"Decide MVP scope, AI Overview approach, tech stack and AI engines",Chad + Claude,2 hrs,open
-24,LocalCite,Decide on Google Business Profile API access (now or later; whose name),Chad,30 min,open
-25,LocalCite,Set cost ceiling per client and the pricing to test,Chad,1 hr,open
-26,LocalCite,Pick 3-5 friendly pilot agencies (free or at cost),Chad,1 hr,open
-27,LocalCite,Set time and budget until the go/no-go date,Chad,30 min,open
-28,Agency,Add real local boat details (marinas and ramps) to the boat page,Chad,15 min,open
-29,Agency,Recheck SC boat-insurance bills before boating season,Claude,15 min,open
-30,Agency,Optional: simple website analytics,Chad + Claude,15 min,open
-31,Agency,Optional: local golf cart ordinances for the golf cart page,Claude,30 min,open
-32,Agency,"Google profile: holiday hours, phones, categories, 12 services, description",Chad + Claude,30 min,done
-33,Agency,Remove risky homepage claims,Claude,1-2 hrs,done
-34,Agency,Move images out of the homepage code (1.4 MB to 72 KB),Claude,30 min,done
-35,Agency,"Publish Home & Auto Bundle, Boat, Golf Cart and E-Bike pages",Claude,4 hrs,done
-36,Agency,"Homepage redesign: new headline, FAQ, Coverage menu, mobile call bar, faster load",Claude,2 hrs,done
-37,Agency,Set up Google Search Console and submit the sitemap,Claude,15 min,done
-38,Agency,Build the results dashboard with the Jun-Nov baseline,Claude,1 hr,done
-39,LocalCite,"Write the LocalCite plan: name options, PRD, architecture, risks",Claude,1 hr,done
+16,Agency,"Auto insurance page: DRAFTED 2026-12-08 (site/drafts/2026-12-08/auto-insurance.html), approve or edit; Home page next",Chad,10 min,waiting on owner
+17,Agency,"Approve Google posts 3-6 (site/drafts/2026-12-08/gbp-posts.md): Easley safety Dec 8-9, e-bike Dec 10, frozen pipes Dec 15, holiday travel Dec 17",Chad,10 min,waiting on owner
+18,Agency,"Monthly: add phone-log calls (859-3985, 671-1117) and new policies by line",Chad,20 min/month,open
+19,Agency,Decide whether to post replies to old 1-2 star reviews,Chad,20 min,open
+20,Agency,"Earn local mentions: chambers, Bing Places, Apple Business Connect",Chad,1 hr/week,open
+21,Agency,Recheck Google Maps shows chadkishagency.com as the website,Claude (weekly run),automatic,open
+22,LocalCite,Set the 90-day go/no-go test using this dashboard,Chad,30 min,open
+23,LocalCite,Choose the name (LocalCite recommended) after a trademark check,Chad,1 hr,open
+24,LocalCite,"Decide MVP scope, AI Overview approach, tech stack and AI engines",Chad + Claude,2 hrs,open
+25,LocalCite,Decide on Google Business Profile API access (now or later; whose name),Chad,30 min,open
+26,LocalCite,Set cost ceiling per client and the pricing to test,Chad,1 hr,open
+27,LocalCite,Pick 3-5 friendly pilot agencies (free or at cost),Chad,1 hr,open
+28,LocalCite,Set time and budget until the go/no-go date,Chad,30 min,open
+29,Agency,Add real local boat details (marinas and ramps) to the boat page,Chad,15 min,open
+30,Agency,Recheck SC boat-insurance bills before boating season,Claude,15 min,open
+31,Agency,Optional: simple website analytics,Chad + Claude,15 min,open
+32,Agency,Optional: local golf cart ordinances for the golf cart page,Claude,30 min,open
+33,Agency,"Google profile: holiday hours, phones, categories, 12 services, description",Chad + Claude,30 min,done
+34,Agency,Remove risky homepage claims,Claude,1-2 hrs,done
+35,Agency,Move images out of the homepage code (1.4 MB to 72 KB),Claude,30 min,done
+36,Agency,"Publish Home & Auto Bundle, Boat, Golf Cart and E-Bike pages",Claude,4 hrs,done
+37,Agency,"Homepage redesign: new headline, FAQ, Coverage menu, mobile call bar, faster load",Claude,2 hrs,done
+38,Agency,Set up Google Search Console and submit the sitemap,Claude,15 min,done
+39,Agency,Build the results dashboard with the Jun-Nov baseline,Claude,1 hr,done
+40,LocalCite,"Write the LocalCite plan: name options, PRD, architecture, risks",Claude,1 hr,done

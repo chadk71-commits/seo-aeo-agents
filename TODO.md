@@ -13,9 +13,10 @@ Two tracks in one project: **A. Agency** (your live SEO/AEO work) and **B. Local
   - Close duplicate Google listing at 4891 SC-153 Ste B (keep 671-1117 working)
   - Who manages/syncs the main Google profile (phone and website reverted before)
   - Marketing pre-approval rules; privacy policy review; multi-policy discount wording on /home-and-auto-bundle
-- [x] ~~Approve post #1 (Pickens parade) and post #2 (Anderson)~~ CANCELLED by owner 2026-11-30; nothing was posted. Post #3 (Easley) is still a draft in site/drafts/2026-11-30/gbp-posts.md
+- [x] ~~Approve post #1 (Pickens parade) and post #2 (Anderson)~~ CANCELLED by owner 2026-11-30; nothing was posted. Posts #3–6 are drafts in site/drafts/2026-12-08/gbp-posts.md
+- [ ] **Approve Google posts #3–6** (`site/drafts/2026-12-08/gbp-posts.md`, created 2026-12-08): Easley holiday safety (Dec 8–9; parade date still not published, so it's left out), e-bike gifts (Dec 10), frozen pipes (Dec 15), holiday travel (Dec 17; check the SCDPS tips by hand first)
 - [ ] **Restart asking for reviews** (process + templates: outputs/2026-11-25/review.md). Newest review is ~9 weeks old.
-- [ ] **Fix Nextdoor**: still showed another agent's phone (412) 607-8425 and email on 11/30 and again on 12/1. Claim the page or use Nextdoor's "report incorrect info"; your edit didn't stick
+- [ ] **Fix Nextdoor**: still showed another agent's phone (412) 607-8425 on 11/30, 12/1 and 12/8. Claim the page or use Nextdoor's "report incorrect info"; your edit didn't stick
 - [ ] Send a test quote through chadkishagency.com to confirm the form still emails you
 - [ ] Start asking new callers "How did you hear about us?"
 - [ ] **Add the site to Bing Webmaster Tools** (sign in, import from Search Console, submit sitemap). On 11/30 neither AI engine cited chadkishagency.com in any answer, and the site didn't appear in a web search index (site: search, 11/30)
@@ -23,7 +24,7 @@ Two tracks in one project: **A. Agency** (your live SEO/AEO work) and **B. Local
 
 ## Listings cleanup (you)
 - [ ] Update old Hwy 153 address on Yelp, BBB, Yellow Pages, Superpages, D&B, dandb, Yahoo Local (list in outputs/2026-11-25/research.md)
-  - Yellow Pages has **two** listings: #546842635 (4891 Highway 153, 671-1117) and #543543629 (shows **123 NE Main St**, a wrong street; seen 11/30)
+  - Yellow Pages has **two** listings: #546842635 (4891 Highway 153, 671-1117) and #543543629 (shows **123 NE Main St**, a wrong street, with 859-3985; seen 11/30 and 12/8). Both still wrong on 12/8
 - [ ] Merge or remove duplicate Facebook page (facebook.com/profile.php?id=100089606085761)
 - [ ] Recheck Google Maps shows chadkishagency.com as the website (edit was under review 11/25)
 - [ ] Add 3–5 real photos to Google profile (team, front desk, storefront)
@@ -31,7 +32,8 @@ Two tracks in one project: **A. Agency** (your live SEO/AEO work) and **B. Local
 
 ## Website (Claude builds, you approve; plan: outputs/2026-11-25/design-plan.md)
 - [ ] About Chad Kish / Team page: needs a photo of you + team and a short bio
-- [ ] **Approve the Claims help page draft**: `site/drafts/2026-12-01/claims-help.html` (created 2026-12-01). Then Claude drafts the Auto and Home pages
+- [ ] **Approve the Claims help page draft**: `site/drafts/2026-12-01/claims-help.html` (created 2026-12-01). 
+- [ ] **Approve the Auto insurance page draft**: `site/drafts/2026-12-08/auto-insurance.html` (created 2026-12-08; SC minimum limits sourced to doi.sc.gov). It links to /claims-help, so publish it with the Claims page. Then Claude drafts the Home page
 - [ ] Optional: simple analytics (Plausible/Fathom or GA4); Search Console is done
 - [ ] Add real local boat details (marinas/ramps you work with) to /boat-insurance
 - [ ] Recheck SC boat-insurance bills (S.26, H.3846, H.3771) before boating season
