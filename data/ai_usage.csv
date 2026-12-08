@@ -7,3 +7,5 @@ run_id,date,engine,model,requests,retries,answers_ok,answers_failed,skipped,inpu
 20261130T0051Z,2026-11-30,claude,claude-sonnet-5-5,2,0,0,0,0,2827,4,0,,set *_PRICE_* variables to estimate cost,
 20261130T2358Z,2026-11-30,openai,gpt-6-luna,2,0,0,0,0,4449,5,0,,set *_PRICE_* variables to estimate cost,
 20261130T2358Z,2026-11-30,claude,claude-sonnet-5-5,2,0,0,0,0,2827,4,0,,set *_PRICE_* variables to estimate cost,
+20261208T0024Z,2026-12-08,openai,gpt-6-luna,56,0,54,0,0,1030423,38929,107,,set *_PRICE_* variables to estimate cost,
+20261208T0024Z,2026-12-08,claude,claude-sonnet-5-5,56,0,54,0,0,866252,56917,69,,set *_PRICE_* variables to estimate cost,
