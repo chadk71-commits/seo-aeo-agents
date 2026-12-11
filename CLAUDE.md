@@ -19,7 +19,7 @@ Core outcome: more homeowners with vehicles finding the agency through Google Se
 - Human review gate: nothing public changes (website deploy, Google Business Profile, posts, review replies) without the owner's explicit OK each time.
 - Insurance compliance: no fake reviews, review gating or incentives; no rate or savings promises; no multi-carrier claims (captive Allstate agency); TCPA-safe outreach only. Never recommend spammy or black-hat tactics.
 - Never remove the `google-site-verification` meta tag from the live site's `index.html` (chadkishagency-website repo), or from any draft of it.
-- Keep 864-222-3769 as the Google profile's primary number; don't add 864-671-1117 to it.
+- Google profile phones (set 2026-12-10, Allstate requirement): primary 864-859-3985, additional 864-222-3769 (sales line). Don't add 864-671-1117 to it. If the primary ever shows 222-3769 again, that is the stale state, not the target.
 - Customer data on the dashboard is counts only, never personal information.
 - Secrets live in env vars (`.env`, never committed), never in code or git.
 - Prefer specific, data-backed recommendations; prioritize high-intent local calls (home + auto bundle).
